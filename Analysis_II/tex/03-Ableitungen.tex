@@ -1,0 +1,135 @@
+\section{Ableitungen}
+
+\Def $U \subseteq \Rn$ offen, $f: U \to \Rm$, $v \in \Rn$. \key{Richtungsableitung} von $f$ an Stelle $x$ in Richtung $v$ ist (sofern der Grenzwert existiert):
+$$\partial_v f(x) := \frac{d}{ds} \lvert_{s=0} f(x + sv) = \lim_{s \to 0} \frac{f(x + sv) - f(x)}{s} \in \Rm$$
+Falls $v = e_i$, $1 \le i \le n$, schreiben wir $\partial_{e_i} f(x) =: \partial_i f(x) = \frac{\partial}{\partial x_i}f(x) = f_i(x)$:
+die $i$-te \key{partielle Ableitung} von $f$ an Stelle $x$
+
+\Def $U \subseteq \Rn$ offen, $f: U \to \Rm$ heisst an Stelle $x \in U$ \key{differenzierbar}
+falls lineare Abbildung $L: \Rn \to \Rm$ existiert mit 
+$$\lim_{h \to 0} \frac{||f(x+h) - f(x) - L(h)||}{||h||} = 0$$
+$L$ heisst \key{Differential}, \key{totale Ableitung} oder \key{Tangentenabbildung} von $f$ an Stelle $x$:
+$L =: Df_x = df(x) = D_xf = Df(x)$. \\
+$f$ ist \key{differenzierbar in $U$}, falls $f$ in jedem Punkt von $U$ diff.bar ist.
+
+\Satz $L = Df_x$ lässt sich eindeutig durch die \key{Jacobi-Matrix} beschreiben:
+$$J := \begin{bmatrix}
+    \partial_1 f_1 & \cdots & \partial_n f_1 \\
+    \vdots         & \ddots & \vdots         \\
+    \partial_1 f_m & \cdots & \partial_n f_m
+\end{bmatrix}$$
+
+\Def Wir fassen für $f: U \subseteq \Rn \to \RR$ die partiellen Ableitungen im \key{Gradienten} zusammen:
+$$\nabla f(x) := \begin{pmatrix}
+    \partial_1 \\ \vdots \\ \partial_n f
+\end{pmatrix} = J^\top$$
+
+\Satz $U \subseteq \Rn$ offen, $f: U \to \Rm$. Falls alle $\partial_i f$ auf $U$ existieren und stetig,
+dann $f$ auf $U$ diff.bar
+
+\Def $U \subseteq \Rn$ offen, $f: U \to \Rm$. Falls alle $\partial_i f$ auf $U$ existieren und stetig,
+f \key{stetig diff.bar}: $f \in C^1(U, \Rm)$, $f \in C^1(U)$ falls $m=1$
+
+\Def $U \subseteq \Rn$ offen, $f: U \to \Rm$, $k > 1$. Falls alle $\partial_i f$ auf $U$ existieren und in $C^{k-1}(U, \Rm)$,
+f \key{$k$-fach stetig diff.bar}: $f \in C^k(U, \Rm)$. $C^0(U, \Rm)$ sind stetiger Funkt., $C^\infty(U, \Rm) = \cap_{k \ge 1} C^k(U, \Rm)$ sind \key{glatter Funkt.}
+
+\Satz \key{Satz von Schwarz}: $U \subseteq \Rn$ offen, $f \in C^2(U, \Rm)$. $\partial_i\partial_j f = \partial_j\partial_i f$ $\forall i,j$
+
+\Kor $U \subseteq \Rn$ offen, $f \in C^k(U, \Rm)$. Für $i_1, \ldots, l_k \in \{1,\ldots,n\}$ und Permutation $\sigma: \{1,\ldots,k\} \to \{1,\ldots,k\}$:
+$\partial_{i_1}\cdots\partial_{i_k} f = \partial_{i_{\sigma(1)}}\cdots\partial_{i_\sigma(k)} f $
+
+\Satz $U \subseteq \Rn, v \subseteq \Rm$ offen, $f, g \in C^k(U, \RR)$, $h \in C^k(V, \Rn)$, $h(V) \subseteq U$:
+\begin{itemize}
+    \item $f + g \in C^k(U, \Rm)$
+    \item $f \cdot g \in C^k(U, \Rm)$
+    \item $f \circ h \in C^k(V, \RR)$
+\end{itemize}
+
+\Satz \key{Kettenregel} $k, m, n \ge 1$, $U \subseteq \Rn, V \subseteq \Rm$ offen,
+$f: U \to V$ diff.bar an Stelle $x$, $g: V \to \RR^k$ diff.bar an Stelle $f(x)$.
+$g \circ f$ diff.bar an Stelle $x$ und:
+$$D(g \circ f)_x = Dg_{f(x)} \circ Df_x$$
+$$\frac{\partial(g \circ f)_j}{\partial x_i}(x) = \sum\limits_{k=1}^m \frac{\partial g_j}{\partial y_k}(f(x))\frac{\partial f_k}{\partial x_i}(x)$$
+
+\Kor $k, m, n \ge 1$, $U \subseteq \Rn, V \subseteq \Rm$ offen,
+$f \in C^1(U, \Rm)$, $g \in C^1(V)$, $f(U) \subseteq V$.
+$$\partial_i (g \circ f) = \sum\limits_{k=1}^m((\partial_kg) \circ f) \partial_i f_k$$
+
+\Satz \key{Mittelwertsatz}: $U \subseteq \Rn$ offen, $f: U \to \RR$, $x \in U$, $h \in \Rn$, $x + th \in U \, \forall t \in [0,1]$.
+$\tau \in (0, 1)$ existiert mit $\chi = x + \tau h$ dass folgendes erfüllt: $f(x+h) - f(x) = Df_\chi(h) = \partial_h f(\chi)$
+
+\subsection{Mehrdimensionale Taylorapproximation}
+
+\Def \key{Multiindex} der länge $|\alpha|$: $\alpha = (\alpha_1, \ldots, \alpha_n)$ mit
+$|\alpha| = \alpha_1 + \cdots + \alpha_n$. \\
+$\beta \le \alpha$ falls $\beta_i \le \alpha_i$ für alle $i$. \\
+$\alpha! := a_1! \cdot \cdots \cdot a_n!$ \\
+Für $f \in C^k$ und $|\alpha| \le k$: $\partial^\alpha f := \partial^{\alpha_1}_1 \ldots \partial^{\alpha_n}_n f$
+
+\Satz \key{Satz von Taylor}: $U \subseteq \Rn$ offen, $f \in C^{k+1}(U)$, $k \ge 0$, $x_0 \in U$, $h \in \Rn$,
+$x_0 + th \in U$ für alle $t \in [0,1]$.
+$$f(x_0 + h) = \sum_{\alpha \in \NN_0^n, |\alpha| \le k} \partial^\alpha f(x_0) \frac{h^\alpha}{\alpha!} + R_{k+1}f(x_0, h)$$
+wobei der \key{Restterm} wie folgt gegeben ist
+$$R_{k+1}f(x_0, h) := \int_{0}^{1}(k+1)(1-t)^k \sum_{\alpha \in \NN_0^n, |\alpha| = k+1} \frac{\partial^\alpha f(x_0 + th)}{\alpha!}h^\alpha dt$$
+
+\subsection{Kritische Punkte}
+
+\Def $U \subseteq \Rn$ offen, $f \in C^1(U)$, $x_0  \in U$. $x_0$ \key{kritischer Punkt} falls $\nabla f(x_0) = 0$
+
+\Def $f: \DD \subseteq \Rn \to \Rm$, $x_0 \in \DD$. $x_0$ ist \key{lok. Extremalstelle}/\key{Extremum} ($f(x_0)$ \key{lok. Extremalwert}) falls:
+\begin{itemize}
+    \item Falls $\delta > 0$ ex., sodass $f(x_0) \ge f(x)$ für alle $x \in B_\delta(x_0) \cap \DD$, dann \key{lokales Maximum}
+    \item Falls $\delta > 0$ ex., sodass $f(x_0) \le f(x)$ für alle $x \in B_\delta(x_0) \cap \DD$, dann \key{lokales Minimum}
+\end{itemize}
+
+\Def Kritischer Punkt, aber weder Maximum noch Minimum: \key{Sattelpunkt}. In bel. kleine Umgebung sowohl grössere Funkt.werte als auch kleinere.
+
+\Def $U \subseteq \Rn$ offen, $f \in C^2(U)$. \key{Hesse-Matrix} von $f$ an Stelle $x \in U$ ist $Hf(x) = D^2f(x)$ mit:
+$$H_{ij}f(x) = \partial_i\partial_j f(x), Hf(x) = \begin{bmatrix}
+    \partial_1\partial_1 f(x) & \ldots & \partial_1\partial_n f(x) \\
+    \vdots                    & \ddots & \vdots \\
+    \partial_n\partial_1 f(x) & \ldots & \partial_n\partial_n f(x)
+\end{bmatrix}$$
+Spur davon ist \key{Laplace-Operator}: $\Delta f(x) := \text{tr} Hf(x) = \sum_{i=1}^n \partial_{ii} f(x)$
+
+\Satz $U \subseteq \Rn$ offen, $f \in C^1(U)$, $x_0$ lok. Extremum. Dann $\partial_i f(x_0) = 0 \, \forall i$
+
+\Def Symmetrische Matrix $M \in \RR^{n \times n}$ ist:
+\begin{itemize}
+    \item \key{positiv definit}, falls alle EW positiv
+    \item \key{negativ definit}, falls alle EW negativ
+    \item \key{indefinit}, falls $M$ positive und negative EW hat.
+    \item \key{degeneriert}, falls $0$ ein EW ist
+\end{itemize}
+
+\Satz $U \subseteq \Rn$ offen, $f \in C^3(U)$, $x_0$ kritischer Punkt. Dann:
+\begin{itemize}
+    \item Falls $Hf(x_0)$ positiv definit $\implies$ lok. Minimum
+    \item Falls $Hf(x_0)$ negativ definit $\implies$ lok. Maximum
+    \item Falls $Hf(x_0)$ indefinit $\implies$ Sattelpunkt
+    \item Falls $Hf(x_0)$ degeneriert, dann inkonklusiv
+\end{itemize}
+
+\Satz Die matrix $H = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \in \RR^2$ ist:
+\begin{itemize}
+    \item positiv definit, falls $det H = ac - b^2 > 0$ und $a > 0$
+    \item negativ definit, falls $det H > 0$ und $a < 0$
+    \item indefinit, falls $det H < 0$
+    \item degeneriert, falls $det H = 0$
+\end{itemize}
+
+\Def \key{Globales Maximum}/\key{Minimum} (\key{optimales Wert}) ist der überhaupt grösste/kleinste Wert, der Angenommen wird.
+
+\Satz Um Optimale Werte zu finden:
+\begin{itemize}
+    \item Kritischer Punkte und Funktionswerte
+    \item Was passiert am Rand des Gebiets und im Unendlichen?
+\end{itemize}
+
+\Satz \key{Lagrange-Multiplikatoren}: $U \subseteq \Rn$ offen, $f, g_1, \ldots, g_k \in C^1(U)$,
+$M := {x \in U \, | \, g_1(x) = \cdots = g_k(x) = 0} \ne \varnothing$, $f \vert_M$ hat in $x_0$ lok. Extremum, $\nabla g_i$ lin. unabhängig.
+Dann $\nabla f(x_0)$ Linearkombination von $\nabla g_1(x_0), \ldots, \nabla g_k(x_0)$.
+
+\Def $S \subseteq \Rn$ ist \key{$k$-dimensionales Untermannigfaltigkeit der Klass $C^m$}, $m \ge 1$, falls für alle $x_0 \in S$ eine Umgebung (Ball)
+$W$ und Diffeomorphismus $\psi \in C^m(W, \Rn)$ von $W$ auf $V := \psi(W) \subseteq \Rn$ ex. mit
+$$\psi(W \cap S) = V \cap (\RR^k \times {0})$$
