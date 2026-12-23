@@ -1,4 +1,4 @@
-\section{Ableitungen}
+\section{Differentialrechnung}
 
 \Def $U \subseteq \Rn$ offen, $f: U \to \Rm$, $v \in \Rn$. \key{Richtungsableitung} von $f$ an Stelle $x$ in Richtung $v$ ist (sofern der Grenzwert existiert):
 $$\partial_v f(x) := \frac{d}{ds} \lvert_{s=0} f(x + sv) = \lim_{s \to 0} \frac{f(x + sv) - f(x)}{s} \in \Rm$$
@@ -133,3 +133,30 @@ Dann $\nabla f(x_0)$ Linearkombination von $\nabla g_1(x_0), \ldots, \nabla g_k(
 \Def $S \subseteq \Rn$ ist \key{$k$-dimensionales Untermannigfaltigkeit der Klass $C^m$}, $m \ge 1$, falls für alle $x_0 \in S$ eine Umgebung (Ball)
 $W$ und Diffeomorphismus $\psi \in C^m(W, \Rn)$ von $W$ auf $V := \psi(W) \subseteq \Rn$ ex. mit
 $$\psi(W \cap S) = V \cap (\RR^k \times {0})$$
+
+\Def $S$ $k$-dim. Untermannigfaltigkeit Kl. $C^m$, $m \ge 1$. Zu $x_0 \in S$ betrachten Kurven $\gamma \in C^1((-\varepsilon, \varepsilon), S)$ mit $\gamma(0) = x_0$.
+\key{Tangentialraum an $S$ an Stelle $x_0$} ist $T_{x_0}S := \{\dot{\gamma}(0) \,|\, \gamma \in C^1((-\varepsilon, \varepsilon), S), \gamma(0) = x_0 \}$
+
+\Satz $U \subseteq \Rn$ offen, $g \in C^m(U, \RR^k)$, $k < n$, $S := g^{-1}(\{b\})$, $b \in \RR^k$ regulärer Wert ($\forall$ in $S$ hat $Dg$ max. Rang).
+Dann $T_{x_0}S = \ker(Dg_{x_0}) \, \forall x_0 \in S$
+
+\begin{samepage}
+\Satz \key{Implizite Funktion}: $U \subseteq \Rn$ offen, $f \in C^1(U, \RR^{n-d})$ ($0 < d < n$). \\
+Punkt in $\RR^d \times \RR^{n-d}$ ist $(x, y)$ mit $x \in \RR^d$, $y \in \RR^{n-d}$. Sei $(x_0, y_0) \in U$ sodass $f(x_0, y_0) = 0$
+und invertierbare Matrix
+$$J_yf(x_0, y_0) := (\partial_{y_i}f_j(x_0, y_0))_{1 \le j, i \le n-d} \, \in \RR^{(n-d)\times(n-d)}$$
+Dann existiert für $r,s > 0$ (klein genug) Funktion $g: B_r(x_0) \subseteq \RR^d \to B_s(y_0) \subseteq U$ gilt:
+$$f(x, y) = 0 \iff y = g(x)$$
+Ausserdem für alle $x \in B_r(x_0)$:
+$$Jg(x) = -((J_yf)(x, g(x)))^{-1}(J_x)(x, g(x))$$
+wobei
+$$J_xf(x,y) := (\partial_{x_i}f_j(x, y))_{1 \le j \le n-d, 1 \le i \le d}$$
+Schliesslich ist $g \in C^k(B_r(x_0), \RR^d)$, falls $f \in C^k(U, \Rn-d)$
+\end{samepage}
+
+\Satz \key{Umkehrfunktion}: $f \in C^1(\Rn, \Rn)$, $Df_{x_0}$ invertierbar.
+Dann fur kleine offene Umgebung $U$ von $x_0$:
+\begin{itemize}
+    \item $f$ bildet $U$ bijektiv auf offenen Umgebung $V := f(U)$ von $f(x_0)$ ab.
+    \item $f^{-1}: f(U) \to U$ stetig diff.bar mit $D(f^{-1}) = (Df)^{-1}$
+\end{itemize}

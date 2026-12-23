@@ -1,0 +1,82 @@
+\section{Integralrechnung}
+
+\Def \key{$n$-dimensionaler Quader} ist Menge $Q$ der Form
+$$Q = \{x = (x_i)_{1 \le i \le n} \, | \, x_i \in I_i, 1 \le i \le n\}$$
+mit Intervalle $I_i$. \key{Inhalt} des Quaders ist $\mu(Q) = \mu_n(Q) := \prod_{i=1}^{n} |I_i|$
+
+\Def \key{Zerlegung} $P = \{Q_k \, | \, 1 \le k \le K\}$ Quaders $Q = \cup^K_{k=1} Q_k$ in disjunkte
+Teilquader $Q_k \subseteq Q$ hat \key{Feinheit} $\delta_P = \max diam Q_k$,
+mit \key{Durchmesser} $diam Q_k := \sup_{x,y \in Q_k} |x-y|$ \\
+$\tilde{P} = \{\tilde{Q}_j \, |\, 1 \le j \le J\}$ Verfeinerung von $P$ wenn jedes $\tilde{Q}_j$ in
+$Q_k$ enthalten
+
+\Def $Q$ abgeschlossener, beschränkter Quader mit Zerl. $P = \{Q_k\}$. \key{Treppenfunkt.} $f: Q \to \RR$ ist $f = \sum^K_{k=1} c_k \chi_{Q_k}$,
+$c_k \in \RR$. \key{Charakteristische Funktion} von $Q_k$: $\chi_{Q_k}(x) = 1$ falls $x \in Q_k$ und $0$ sonst.
+
+\Def $Q$ abgeschlossener, beschränkter Quader mit Zerl. $P = \{Q_k\}$. \key{Riemann-Integral} einer Treppenfunkt.
+$f$ ist:
+$$\int_Q f(x) d\mu = \int_Q (\sum_{k=1}^K c_k \chi_{Q_k}(x)) d\mu := \sum^K_{k=1} c_k \mu(Q_k)$$
+
+\Def $Q \subseteq \Rn$ Quader, $f: Q \to \RR$ beschränkt. \key{Unteres Riemann-Integral}:
+$$\underline{\int_Q} f(x) d\mu := \sup \{\int_Q s(x) d\mu \, | \, s \text{Treppenfunktion mit } s \le f\}$$
+\key{Oberes Riemann-Integral}:
+$$\overline{\int_Q} f(x) d\mu := \sup \{\int_Q s(x) d\mu \, | \, s \text{Treppenfunktion mit } s \ge f\}$$
+$f$ \key{Riemann-integrierbar} falls sie gleich sind: $\displaystyle\int_Q f(x) d\mu = \int_Q f(x) dvol$
+
+\Satz \key{Eigenschaften des Riemann-Integrals}: $Q$ Quader, $f, g: Q \to \RR$ beschr. und int.bar, $\alpha, \beta \in \RR$
+\begin{itemize}
+    \item $F \in C^0(Q)$. Dann $F$ Riemann-integrierbar
+    \item \key{Monotonie}: $\displaystyle f \le g \implies \int_Q f d\mu \le \int_Q g d\mu$
+    \item \key{Linearität}: $\alpha f + \beta g$ int.bar und:
+           $\displaystyle \int_Q \alpha f + \beta g d\mu = \alpha \int_Q f d\mu + \beta \int_Q f d\mu$
+    \item \key{Dreiecksungleichng}: $\displaystyle \Big| \int_Q f d\mu \Big| \le \int_Q |f| d\mu \le \sup_{Q}|f| \cdot \mu(Q)$
+    \item $\min\{f, g\}, \max\{f, g\}$ sind int.bar
+    \item $f_k \in C^0(Q)$, $f_k \to_{k \to \inf} f$ gleichmässig.
+    $\displaystyle \Big|\int_Q f_k d\mu - \int_Q f d\mu\Big| \le \int_Q |f_k - f| d\mu \le ||f_k - f||_{C^0} \cdot \mu(Q) \to_{k \to \inf} 0$
+\end{itemize}
+
+\Satz \key{von Fubini}: $Q_1 \subseteq \RR^r$, $Q_2 \subseteq \RR^s$ Quader, $M := Q_1 \times Q_2 \subseteq \RR^(r+s)$, $z = (x,y) \in \RR^(r+s)$,
+$f(x,y)$ int.bar über $M$, $f_x: y \to f(x,y)$ für festes $x$ int.bar.
+Dann $F(x) := \displaystyle \int_{Q_2} f(x,y) dy$ über $Q_1$ int.bar und
+$$\int_M f(x,y) dx \, dy = \int_{Q_1} F(x) dx = \int_{Q_1} \int_{Q_2} f(x, y) dy \, dx$$
+
+\Kor $Q = [a_1, b_1] \times \cdots \times [a_n, b_n]$ $n$-dim. Quader, $f: Q \to \RR$ int.bar.
+$$\int_Q f d\mu = \int_{a_1}^{b_1}\cdots\int_{a_n}^{b_n} f(x_1, \cdots, x_n) dx_n \ldots dx_1$$
+
+\Def $B \subseteq \Rn$ \key{Jordan-messbar} falls Quader $Q \subseteq \Rn$ ex. mit $B \subseteq Q$,
+s.d. $\chi_B$ auf $Q$ int.bar ist. \key{Volumen}/\key{Inhalt} von $B$ ist $\displaystyle vol(B) = \mu(B) := \int_Q \chi_B d\mu$:
+\key{$n$-dim. Jordan-Mass} von $B$
+
+\Def $Q_k$ disjunkte Quader. $E = \cup_{k=1}^K Q_k$ ($k < \infty$) ist \key{Elementarfigur}
+
+\Satz $\Omega \subseteq \Rn$ beschr. Dann folgendes äquivalent:
+\begin{itemize}
+    \item $\Omega$ Jordan-messbar
+    \item $\forall \varepsilon > 0$ ex. El.Fig $E, G \subseteq \Rn$ mit $E \subseteq \Omega \subseteq G$ und $\mu(G \setminus E) = \mu(G) - \mu(E) < \varepsilon$
+    \item $\partial \Omega$ Jordan-messbar und $\mu(\partial \Omega) = 0$
+\end{itemize}
+In jedem Fall gilt: $\mu(\Omega) = \inf\{\mu(G) \, | \, G \supseteq \Omega \text{ El.Fig.}\} = \sup\{\mu(E) \, | \, E \subseteq \Omega \text{ El.Fig.}\}$
+
+\Satz Jordan-messbare Mengen sind beschränkt
+
+\Def $\Omega \subseteq \Rn$ Jordan-messbar, $f: \Omega \to \RR$ beschr.
+\key{$f$ über $\Omega$ Riemann-int.bar} falls abgeschl. $Q \supseteq \Omega$ ex. mit $f \cdot \chi_\Omega$ int.bar:
+$\displaystyle \int_\Omega f d\mu := \int_Q f \chi_\Omega d\mu$
+
+\Satz $\Omega = \{\Omega_k \, | \, 1\le k \le K\}$, $\Omega_k$ disjunkt und Jordan-messbar, $f: \Omega \to \RR$ beschr. und int.bar.
+Dann $\displaystyle \int_\Omega f d\mu = \sum_{k=1}^K \int_{\Omega_k} f d\mu$
+
+\Def $\Omega \subseteq \Rn$ (\key{Lebesgue-})\key{Nullmenge} falls $\forall \varepsilon > 0$ $\Omega$ mit abzählbar vielen
+abgeschl. $Q_i$ überdeckbar ist, sodass $\Omega = \cup_i Q_i$ und $\sum_i \mu(Q_i) < \varepsilon$
+
+\Satz \key{Lebesguesches Integralkriterium} $Q \subseteq \Rn$ Quader, $f: Q \to \RR$.
+$f$ über $Q$ int.bar $\iff$ Menge der Unstetigkeitsstellen von $f$ Nullmenge
+
+\Kor $\Omega \subseteq \Rn$ Jordan-messbar, $f: \Omega \to \RR$ beschr.
+$f$ über $\Omega$ int.bar $\iff$ Menge der Unstetigkeitsstellen von $f$ Nullmenge
+
+\Satz $U \subseteq \Rn$, ($\varphi \in C^1(U, \Rn)$ Diffeomorphismus von $U$ auf $V = \varphi(U) \subseteq \Rn$, $\Omega \subseteq U$ beschr. und Jordan-messbar,
+$f: \varphi(\Omega) \to \RR$ beschr. und int.bar. \\
+Dann $(f \circ \varphi) \cdot |\det(D\varphi)|: \Omega \to \RR$ int.bar und:
+$$\int_{\varphi(\Omega)} f d\mu = \int_\Omega (f \circ \varphi) \cdot |\det(D\varphi)| d\mu$$
+
