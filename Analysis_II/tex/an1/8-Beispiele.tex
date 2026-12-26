@@ -1,0 +1,77 @@
+\section{Beispiele \texorpdfstring{$\star$}{*}}
+\subsection{Integration}
+
+\Bsp \oldkey{Partielle Integration}: Lösung von $\displaystyle \int e^{2x} \cdot \cos(x) dx$
+\vspace{-0.6em}
+\begin{align*}
+     I &= \int \underbrace{e^{2x}}_\downarrow \underbrace{\cos x}_\uparrow dx \\[-0.8em]
+       &= e^{2x} \sin x - 2 \int \underbrace{e^{2x}}_\downarrow \underbrace{\sin x}_\uparrow dx \\[-0.8em]
+       &= e^{2x} \sin x - 2 (e^{2x} \cos x + 2 \int e^{2x} \cos x dx) \\[-0.6em]
+       &= e^{2x} \sin x + 2 e^{2x} \cos x - 4 I \\[-0.2em]
+    \implies 5I &= e^{2x} \sin x + 2 e^{2x} \cos x \\[-0.4em]
+    \implies \int e^{2x} \cdot \cos(x) dx &= \frac{1}{5}e^{2x}(\sin x + \cos x) + C
+\end{align*}
+
+
+\begin{minipage}{\linewidth}
+\Bsp \oldkey{Partielle Integration + Subtitution}: Lösung von $\displaystyle \int \arcsin(x) dx$
+\vspace{-0.6em}
+\begin{align*}
+    \int \arcsin(x) dx &= \int \underbrace{1}_\uparrow \cdot \underbrace{\arcsin(x)}_\downarrow dx \\[-2.6em]
+                       &= x \cdot \arcsin(x) - \int x \cdot \overbrace{\frac{1}{\sqrt{1-x^2}}}^{\frac{1}{\sqrt{y}}} dx \\
+    \longrightarrow y = 1 - x^2 \implies& \frac{dy}{dx} = -2x \implies \frac{-1}{2} \, dy = x \, dx \\[-0.1em]
+    \implies \int x \cdot \frac{1}{\sqrt{1-x^2}} dx &= \int \frac{-1}{2} \cdot \frac{1}{\sqrt{y}} dy \\[-0.1em]
+                       &= -\frac{1}{2} \cdot \int y^{-\frac{1}{2}} dy \\[-0.3em]
+                       &= -\frac{1}{2} (2y^{\frac{1}{2}} + C) \\[-0.3em]
+                       &= -\sqrt{y} + C = -\sqrt{1-x^2} + C \\
+    \implies \int \arcsin(x) dx &= x \cdot \arcsin(x) - (-\sqrt{1 - x^2} + C) \\[-0.8em]
+                                &= x \cdot \arcsin(x) + \sqrt{1 - x^2} + C
+\end{align*}
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+\Bsp \oldkey{Partialbruchzerlegung}: Lösung von $\displaystyle \int \frac{x^2 + 2x - 1}{x^3 - x} dx$
+\vspace{-0.6em}
+\begin{enumerate}
+    \item $2 < 3$, also brauchen wir keine division
+    \item $x^3 - x = x(x+1)(x-1)$
+    \item $g(x) = \frac{A}{x} + \frac{B}{x + 1} + \frac{C}{x - 1}$
+    \item $\frac{x^2 + 2x - 1}{x^3 - x} = \frac{A}{x} + \frac{B}{x + 1} + \frac{C}{x - 1} \\
+    \implies x^2 + 2x -1 = A(x^2 - 1) + B(x^2 - x) + C(x^2 + x)$
+    \item Lösen durch einsetzen $x = 0, \pm 1$: $A = C = 1, B = -1$
+    \item $\displaystyle \int \frac{1}{x} + \frac{-1}{x+1} + \frac{1}{x-1} dx = \ln(|x|) - \ln(|x+1|) + \ln(|x-1|) + C$
+\end{enumerate}
+\end{minipage}
+
+\Bsp \oldkey{Weierstrass-Substitution}: Lösung von $\displaystyle \int \frac{1}{2 + \sin x} dx$:
+\begin{align*}
+    t = \tan(\frac{x}{2}), \hspace{10pt} \sin x &= \frac{2t}{1 + t^2}, \hspace{10pt} dx = \frac{2}{1 + t^2} dt \\[-0.1em]
+    \implies \int \frac{1}{2 + \sin x} dx &= \int \frac{1}{2 + \frac{2t}{1 + t^2}} \cdot \frac{2}{1 + t^2} dt \\[-0.1em]
+        &= \int \frac{2}{\frac{2 + 2t^2 + 2t}{1+t^2} \cdot (1+t^2)} dt \\[-0.1em]
+        &= \int \frac{1}{(t + \frac{1}{2})^2 + \frac{3}{4} dt} \\[-0.4em]
+        &= \frac{2}{\sqrt{3}} \arctan(\frac{t + \frac{1}{2}}{\frac{2}{\sqrt{2}}}) + C \\[-0.4em]
+        &= \frac{2}{\sqrt{3}} \arctan(\frac{\tan(\frac{x}{2}) + \frac{1}{2}}{\frac{2}{\sqrt{2}}}) + C
+\end{align*}
+
+\begin{minipage}{\linewidth}
+\Bsp Ableitung von $f(x) = \displaystyle \int_0^{x^3} g(t) dt$.
+\begin{enumerate}
+    \item $H(x) := \displaystyle \int_0^x g(t) dt$, $G(x) := x^3$. $H'(x) = g(x)$, $G'(x) = 3x^2$
+    \item $f(x) = H(G(x))$. Also gilt auch $f'(x) = H'(G(x)) \cdot G'(x)$
+    \item $f'(x) = g(x^3) \cdot (3x^2) = 3x^2 g(x^3)$
+\end{enumerate}
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+\subsection{Misc}
+
+\Bsp \oldkey{Polynomdivision}: $p(x) = s(x) \cdot q(x) + r(x)$
+\begin{align*}
+    &\overbrace{7x^4 \hspace{7pt} + 3x^2 - 6x + 1}^{p(x)} : \overbrace{4x^2 + 3}^{q(x)} = \overbrace{\frac{7}{4}x^2 - \frac{9}{16}}^{s(x)} \\[-0.6em]
+    &\hspace{-9pt}-7x^4 - \frac{21}{4}x^2 \\
+    &\hspace{19pt} -\frac{9}{4}x^2 - 6x + 1 \\[-0.3em]
+    &\hspace{19pt} +\frac{9}{4}x^2 \hspace{19.5pt} + \frac{27}{16} \\[-0.2em]
+    &\hspace{44pt} \left. -6x \hspace{2.5pt} + \frac{43}{16} \right\} r(x)
+\end{align*}
+\end{minipage}

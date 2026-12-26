@@ -1,8 +1,4 @@
 \section{Grundlagen}
-
-\Def \key{(Standard-)Skalarprodukt} von $x, y \in \Rn$:
-$x \cdot y = [x, y] = \langle x, y \rangle := \sum_{i=1}^n x_i y_i$
-
 \subsection{Vektoren und Vektorräume}
 
 \Def Für $x, y \in \Rn$:
@@ -38,11 +34,11 @@ Falls kein $y$, Folge \key{divergent}
 \subsection{Mengen}
 
 \Def $x \in \Rn$, $r > 0 \in \RR$. \key{Offene Ball} um $x$ mit Radius $r$ ist
-$$B_r(x) = B(x, r) := \{y \in \Rm \,|\, ||x - y|| < r\}$$ 
+$$B_r(x) = B(x, r) := \{y \in \Rn \,|\, ||x - y|| < r\}$$ 
 
 \Def $A \subseteq \Rn$ \key{offen}, falls $\forall y \in A \, \exists B_r(y) \,:\, B_r(y) \subseteq A$ \\
      $A \subseteq \Rn$ \key{abgeschlossen}, falls $\Rn \setminus A$ offen ist. \\
-     $\Rn, \varnothing$ sind sowohl offen als auch abgeschlossen. Andere sind weder noch
+     Nur $\Rn, \varnothing$ sind sowohl offen als auch abgeschlossen
 
 \Satz \key{Eigenschaften offener/abgeschlossener Mengen} in $\Rn$:
 \begin{itemize}
@@ -54,16 +50,24 @@ $$B_r(x) = B(x, r) := \{y \in \Rm \,|\, ||x - y|| < r\}$$
 
 \Def Für $A \subseteq \Rn$ hat:
 \begin{itemize}
-    \item \key{Innere} $A^\circ = int(A) := \cup\{E \subseteq A \,|\, E offen\}$
-    \item \key{Abschluss} $\overline{A} := \cap\{U \supseteq A \,|\, U abgeschlossen\}$
-    \item \key{(topologische) Rand} $\overline{A} \setminus A^\circ$
+    \item \key{Innere} $A^\circ = int(A) := \cup\{E \subseteq A \,|\, E \text{ offen}\}$
+    \item \key{Abschluss} $\overline{A} := \cap\{U \supseteq A \,|\, U \text{ abgeschlossen}\}$
+    \item \key{(topologische) Rand} $\partial A = \overline{A} \setminus A^\circ$
 \end{itemize}
 
-\Satz $A \subseteq \Rn$ offen $\iff$ für jede Folge $(x_n)_{m \in \NN_0}$ mit Grenzwert $x \in A$ gilt:
+\Satz $A \subseteq \Rn$ offen $\iff$ für jede Folge $(x_n)_{n \in \NN_0}$ mit Grenzwert $x \in A$ gilt:
 $\exists N \in \NN \, \forall n > N \, : \, x_n \in A$
 
-\Satz $A \subseteq \Rn$ abgeschlossen $\iff$ für jede Folge $(x_n)_{m \in \NN_0} \subseteq A$ mit Grenzwert $x$ gilt: $x \in A$
+\Satz $A \subseteq \Rn$ abgeschlossen $\iff$ für jede Folge $(x_n)_{n \in \NN_0} \subseteq A$ mit Grenzwert $x$ gilt: $x \in A$
 
 \Def $K \subseteq \Rn$ \key{kompakt}, falls jede $(x_n)_{n \in \NN_0} \subseteq K$ eine konvergente Teilfolge besitzt
 
 \Satz $K \subseteq \Rn$ kompakt $\iff$ $K$ abgeschlossen und beschränkt
+
+\Def $\Omega \subseteq \Rn$ \key{zusammenhängend} falls $\forall \, (x,y) \in \Omega^2$ Weg in $\Omega$ existiert
+
+\Def $\Omega \subseteq \Rn$ zusammenhängend. \key{Einfach zusammenhängend} falls jeder geschlossene
+Weg in $\Omega$ (ohne Selbstschnitte) zu einem Punkt in $\Omega$ zusammengezogen werden kann
+
+\Def $\Omega \subseteq \Rn$ in $C^1_{pw}(\RR^n)$,
+falls $\partial\Omega$ durch endlich viele stückweise stetig diff.bare Funktionen parametrisierbar

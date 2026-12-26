@@ -1,0 +1,57 @@
+\section{Reihen}
+
+\Satz $\star$ \oldkey{Summenformel für geom. Reihe} $a_n = a \cdot q^n$, $q \ne 1$, $N \in \NN_0$:
+\vspace{-0.6em}
+\begin{itemize}
+    \item $\sum_{n=0}^{N} a_n = a \cdot \dfrac{1 - q^{N+1}}{1 - q}$
+\end{itemize}
+
+\Satz $\star$ \oldkey{Geometrische Reihe} für $a_n = a \cdot q^n$: Für $|q| < 1$ konvergiert die Reihe und es gilt
+\vspace{-0.6em}
+\begin{itemize}
+    \item $\sum_{n=0}^{\infty} a_n = \dfrac{a}{1 - q}$
+\end{itemize}
+Für $|q| \ge 1$ (und $a \ne 0$) divergiert die Reihe.
+
+\Satz $\star$ \oldkey{Summenformel für arithm. Reihe} für $a_n = a \cdot n + b$, $N \in \NN_0$:
+\vspace{-0.6em}
+\begin{itemize}
+    \item $\sum_{n=0}^{N} a_n = a \cdot \dfrac{N(N+1)}{2} + b \cdot (N+1)$
+\end{itemize}
+
+\Satz \oldkey{Vergleichskriterium}: Reihen $a_n, b_n, c_n\ge 0$,
+$\exists N \in \NN \, \forall n\ge N : c_n\le b_n\le a_n$. Dann gilt:
+\vspace{-0.6em}
+\begin{itemize}
+    \item $\sum_{n=0}^{\infty} a_n$ konver. $\implies$ $\sum_{n=0}^{\infty} b_n$ konver. (\oldkey{Majorantenkriterium})
+    \item $\sum_{n=0}^{\infty} c_n$ diverg. $\implies$ $\sum_{n=0}^{\infty} b_n$ diverg. (\oldkey{Minorantenkriterium})
+\end{itemize}
+
+\Def $\sum_{n=0}^{\infty} a_n$ \oldkey{absolut konvergent} falls $\sum_{n=0}^{\infty} |a_n|$ konvergent.
+Falls konvergent aber \textbf{nicht} absolut konvergent, \oldkey{Bedingt konvergent}
+
+\Satz \oldkey{Riemannscher Umordnungssatz}: Bedingt konvergent und beliebiges $L \in \RR$:
+$\exists \, \varphi: \NN_0 \to \NN_0$ bijektiv mit $\sum_{n=0}^{\infty} a_{\varphi(n)} = L$
+
+\Satz \oldkey{Umordnungssatz für absolut konv. Reihen} Absolut konv., $\varphi: \NN_0 \to \NN_0$ bijektiv.
+$\sum_{n=0}^{\infty} a_{\varphi(n)} = \sum_{n=0}^{\infty} a_n$ konvergiert auch absolut
+
+\Satz \oldkey{Leibniz Kriterium}: monoton fallende Nullfolge, $a_n \ge 0$.
+Die \oldkey{alternierende Reihe} $\sum_{n=0}^{\infty} (-1)^n a_n$ konvergiert und es gilt:
+$\sum_{n=0}^{2m+1} (-1)^n a_n\le \sum_{n=0}^{\infty} (-1)^n a_n\le \sum_{n=0}^{2m} (-1)^n a_n$ für alle $m \in \NN_0$
+
+\Satz \oldkey{Cauchy Kriterium}: Reihe konvergiert $\iff$ für alle $\varepsilon > 0$ existiert ein $N \in \NN_0$ so dass für $n\ge m\ge N$ gilt $|\sum_{k = m+1}^{n} a_k|\le \varepsilon$
+
+\Satz \oldkey{Wurzel-Kriterium}: $\rho = \limsup\limits_{n\to\infty} \sqrt[n]{a_n} \in \RR \cup \{\infty\}$
+\vspace{-0.6em}
+\begin{itemize}
+    \item $\rho < 1 \implies \sum_{n=0}^{\infty} a_n$ konvergiert absolut
+    \item $\rho > 1 \implies \sum_{n=0}^{\infty} a_n$ divergiert
+\end{itemize}
+
+\Satz \oldkey{Quotient-Kriterium}: $a_n\ne 0$, $\rho = \lim\limits_{n\to\infty} \frac{|a_{n+1}|}{|a_n|}$
+\vspace{-0.6em}
+\begin{itemize}
+    \item $\rho < 1 \implies \sum_{n=0}^{\infty} a_n$ konvergiert absolut
+    \item $\rho > 1 \implies \sum_{n=0}^{\infty} a_n$ divergiert
+\end{itemize}

@@ -13,14 +13,6 @@
 
 \subsection{Mengen}
 
-\Def Seinen $X$ und $Y$ zwei Mengen:
-\vspace{-0.6em}
-\begin{itemize}
-    \item \oldkey{Teilmenge} $X \subset Y$ oder $X \subseteq Y$: $\forall x \in X : x \in Y$
-    \item \oldkey{echte Teilmenge} $X \subsetneq Y$: $(X \subset Y) \, \land \, (X\ne Y)$
-    \item \oldkey{Komplement} Falls $X \subset Y$ gilt, ist $X^c := \{y \, | \, y \in Y \, \land \, y \notin X\}$
-\end{itemize}
-
 \Def \oldkey{Kenngrössen} von Teilmengen $X \subset \RR$:
 \vspace{-0.6em}
 \begin{itemize}
@@ -42,60 +34,9 @@ Es gelten die folgenden \oldkey{Tatsachen}:
     \item $I = \inf(X)$ wenn $(\forall x \in X : I\le x) \, \land \, (\forall \varepsilon > 0 \, \exists x \in X : x < I + \varepsilon)$
 \end{itemize}
 
-\Def Axiome von $\RR$:
-\vspace{-0.6em}
-\begin{itemize}
-    \item \oldkey{Axiome der Addition}:
-    \begin{itemize}
-        \item[(A1)] $x + (y + z) = (x + y) + z$ (Assoziativität)
-        \item[(A2)] $x + 0 = x$ (neutrales Element)
-        \item[(A3)] $x + (-x) = 0$ (inverses Element)
-        \item[(A4)] $x + y = y + x$ (Kommutativität) 
-    \end{itemize}
-
-    \item \oldkey{Axiome der Multiplikation}:
-    \begin{itemize}
-        \item[(M1)] $x \cdot (y \cdot z) = (x \cdot y) \cdot z$ (Assoziativität)
-        \item[(M2)] $x \cdot 1 = x$ (neutrales Element)
-        \item[(M3)] $x \cdot x^{-1} = 1$ (inverses Element)
-        \item[(M4)] $x \cdot y = y \cdot x$ (Kommutativität)
-    \end{itemize}
-    
-    \item \oldkey{Distributivitätsgesetz} (Kompatibilität von Addition und Multiplikation):
-        $x \cdot (y + z) = x \cdot y + x \cdot z = (y + z) \cdot x$
-    
-    \item \oldkey{Ordnungsaxiome}:
-    \begin{itemize}
-        \item[(O1)] $x\le x$ (Reflexivität)
-        \item[(O2)] $(x\le y \, \land \, y\le z) \implies (x\le z)$ (Transitivität)
-        \item[(O3)] $(x\le y \, \land \, y\le x) \implies (x = y)$ (Antisymmetrie)
-        \item[(O4)] $x\le y$ oder $y\le x)$ (Totalität)
-    \end{itemize}
-
-    \item \oldkey{Konsistenz mit Addition und Multiplikation}:
-    \item \begin{itemize}
-        \item[(K1)] $x\le y \implies x + z\le y + z$
-        \item[(K2)] $(x\ge 0 \, \land \, y\ge 0) \implies x \cdot y\ge 0$
-    \end{itemize}
-\end{itemize}
-
 \Satz \oldkey{Ordnungsvollständigkeit}: $A, B \subset \RR$, $A\ne \varnothing$, $B\ne \varnothing$,
 $\forall a \in A \, \forall b \in B : a\le b$: \\
 Es gibt $c \in \RR$ so dass $\forall a \in A : a\le c$ und $\forall b \in B : c\le b$
-
-\Satz $\RR$ ist ein geordneter und ordnungsvollständiger Körper
-
-\Kor \oldkey{Eigenschaften von $\RR$}
-\vspace{-0.6em}
-\begin{itemize}
-    \item Additive und multiplikative Inverse sind eindeutig bestimmt
-    \item $0 \cdot x = 0$
-    \item $-1 \cdot x = -x$
-    \item $y\ge 0 \iff -y\le 0$
-    \item $y^2\ge 0$
-    \item Aus $x\le y$ und $u\le v$ folgt $x + u\le y + v$
-    \item Falls $0\le x\le y$ und $u\ge 0$, $x \cdot u\le y \cdot u$
-\end{itemize}
 
 \Kor \oldkey{Archimedisches Prinzip}
 \vspace{-0.6em}

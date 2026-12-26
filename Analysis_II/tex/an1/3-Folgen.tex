@@ -1,0 +1,33 @@
+\section{2. Folgen}
+
+\Satz $(a_n)_{n \in \NN_0}$ konvergent gegen $L \in \RR$. Auch jede Teilfolge $\to L$
+
+\Def \oldkey{Häufungspunkt} $A$, falls
+$\forall \varepsilon > 0 \, \forall N \in \NN_0 \, \exists n\ge N : |a_n - A| < \varepsilon$ \\
+Äquiv.: $a_n \in (A-\varepsilon, A+\varepsilon)$ gilt für unendlich viele $n$
+
+\Satz $A$ Häufungspunkt $\iff$ Teilfolge mit $\lim\limits_{k \to \infty} a_{n_k} = A$ existiert
+
+\Kor Konvergente Folge hat genau einen Häufungspunkt: $L$
+
+\Kor Sei $A$ Häufungspunkt, unendlich viele $a_n \in (A-\varepsilon, A+\varepsilon)$
+
+\Satz Jede beschränkte und monotone Folge konvergiert.
+
+\Satz Jede konvergente Folge ist beschränkt
+
+\Satz Eigenschaften monotoner Folgen
+\vspace{-0.6em}
+\begin{itemize}
+    \item Eine monotone Folge konvergiert $\iff$ sie ist beschränkt
+    \item Falls monoton wachsend, gilt $\lim\limits_{n\to\infty}a_n = \sup\{a_n \, | \, n \in \NN_0\}$
+    \item Falls monoton fallend, gilt $\lim\limits_{n\to\infty}a_n = \inf\{a_n \, | \, n \in \NN_0\}$
+\end{itemize}
+
+\Kor (\oldkey{Bolzano-Weierstrass}) Jede beschr. Folge hat Häufungspunkt und konv. Teilfolge
+
+\Def \oldkey{Cauchy-Folge}: $\forall \varepsilon > 0 \, \exists N \in \NN \, \forall m, n\ge N : |a_n - a_m| < \varepsilon$
+
+\Satz Jede Cauchy-Folge ist beschränkt
+
+\Satz Folge konvergiert $\iff$ ist Cauchy-Folge

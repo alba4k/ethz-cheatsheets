@@ -126,17 +126,3 @@ $$R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$$
 $T_\infty(x, x_0) = \sum_{k=0}^{\infty}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$
 und $f$ heisst \oldkey{analytisch auf $I$} ($f \in C^\omega(I)$) falls $T_\infty(x, x_0)$ für jedes
 $x \in I$ gegen $f(x)$ konvergiert ($\lim\limits_{n\to\infty} R_n(x) = 0$)
-
-\Def Taylorreihe mit $x_0 = 0$ heisst auch $\oldkey{Maclaurin-Reihe}$
-
-\Satz \oldkey{Wichtige Maclaurin-Reihen}: Es gilt:
-\vspace{-0.6em}
-\begin{itemize}
-    \item $e^x = \sum_{k=0}^\infty \frac{x^{k}}{k!} = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \cdots$
-    \item $\cos x = \sum_{k=0}^\infty (-1)^k \frac{x^{2k}}{(2k)!} = 1 + \frac{x^2}{2} + \frac{x^4}{24} - \cdots$
-    \item $\sin x = \sum_{k=0}^\infty (-1)^k \frac{x^{2k + 1}}{(2k+1)!} = x + \frac{x^3}{6} + \frac{x^5}{120} - \cdots$
-    \item $\ln (1 + x) = \sum_{k=1}^\infty (-1)^{k-1} \frac{x^k}{k} = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$ für $|x| < 1$
-    \item $\arctan(x) = \sum_{k=0}^\infty (-1)^k \frac{x^{2k+1}}{2k+1} = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots$ für $|x| \le 1$
-    \item $\frac{1}{1-x} = \sum_{k=0}^\infty x^k$ für $|x| < 1$
-    \item $(1 + x)^n = \sum_{k=0}^\infty \begin{pmatrix}n \\ k\end{pmatrix} x^k = \sum_{k=0}^\infty \frac{n!}{k!(n-k)!}x^k$ für $|x| < 1$
-\end{itemize}

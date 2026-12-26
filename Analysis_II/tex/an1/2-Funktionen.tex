@@ -1,18 +1,6 @@
 \section{Funktionen}
 
-\subsection{Konzept}
-
-\Def \oldkey{Funktion}: Input $\to$ 1 Output aus \oldkey{Zielbereich} ($range(f)$)
-\begin{align*}
-    f: domain(f) & \to range(f) \\
-    x & \mapsto y = f(x)
-\end{align*}
-
-\Def \oldkey{Definitionsbereich} $\DD(f) = domain(f)$: alle mögliche Inputs
-
-\Def \oldkey{Wertebereich}/\oldkey{Bildmenge} $\WW(f) = image(f)$: realisierte Outputs
-
-\Def input: \oldkey{unabhängige Variable}/\oldkey{Argument}, output: \oldkey{abhängige Variable}
+\subsection{Konzepte}
 
 \Def Sei $f: \DD(f) \to \RR$, $\DD(f)\ne \varnothing$, $D' \subset \DD(f)$.
 \oldkey{Einschränkung}/\oldkey{Restriktion} von $f$ auf $D'$ ist $f\rvert_{D'} : D' \to \RR$
@@ -36,22 +24,8 @@ mit $f\rvert_{D'}(x) = f(x) \forall x \in D'$
 
 \Def $f: X \to Y$, $g: Y \to Z$. \oldkey{Verknüpfung} $g \circ f : X \to Z$ mit $\forall x \in X : g \circ f(x) = g(f(x))$
 
-\Def \oldkey{Identität}(\oldkey{-sfunktion}: $\forall x \in X : id_X(x) = x$
-
 \Satz Falls $f: X \to Y$ bijektiv, ex. eindeutiges $g: Y \to X$ mit $g \circ f = id_X$ und $f \circ g = id_Y$.
 $g$ heisst \oldkey{Inverse}/\oldkey{Umkehrfunktion}, $f^{-1}$
-
-\begin{minipage}{\linewidth}
-\Def $f: \DD(f) \subset \RR \to \RR$ heisst:
-\begin{itemize}
-    \item \oldkey{monoton wachsend}: $\forall x_1, x_2 \in X (x_1 < x_2 \implies f(x_1)\le f(x_2))$
-    \item \oldkey{streng mon. wachs.}: $\forall x_1, x_2 \in X (x_1 < x_2 \implies f(x_1) < f(x_2))$
-    \item \oldkey{monoton fallend}: $\forall x_1, x_2 \in X (x_1 < x_2 \implies f(x_1)\ge f(x_2))$
-    \item \oldkey{streng mon. fallend}: $\forall x_1, x_2 \in X (x_1 < x_2 \implies f(x_1) > f(x_2))$
-    \item \oldkey{monoton}: monoton wachsend oder fallend
-    \item \oldkey{streng monoton}: streng monoton wachsend oder fallend
-\end{itemize}
-\end{minipage}
 
 \Satz Jede streng monotone Funktion ist injektiv
 
@@ -100,62 +74,6 @@ die gegen $x_0$ konvergiert, gilt $\lim\limits_{n\to\infty} f(x_n) = L$
     \item Falls $L \ne 0$: $\lim\limits_{x\to c}\frac{f(x)}{g(x)} = \frac{K}{L}$
 \end{itemize}
 
-\subsection{Elementare Funktionen}
-
-\Def \oldkey{Lineare Funkt.}: $y = f(x) = mx + q$, $x \mapsto mx + q$. Eigenschaft, \oldkey{$\WW$ durch $\DD$ konstant}:
-$\frac{f(x+y)-f(x)}{x+y-x} = \frac{mx + my + q -mx - q}{y} = \frac{my}{y} = m$
-
-\Def \oldkey{Exponentialfunktion}: $\exp(x) = e^x = \lim\limits_{n\to\infty} \left(1 + \frac{x}{n}\right)^n$
-
-\Satz $\exp: \RR \to \RR$ ist bijektiv, streng monoton wachsend, stetig und
-\vspace{-0.6em}
-\begin{itemize}
-    \item $\exp(0) = 1$
-    \item $\exp(-x) = \exp(x)^{-1} \, \forall x \in \RR$
-    \item $\exp(x + y) = \exp(x)\cdot\exp(y) \, \forall x,y \in \RR$
-\end{itemize}
-
-\Def Exponentialfunktion mit \oldkey{Anfangswert} $z_0$ und \oldkey{Wachstumfaktor}/\oldkey{Basis} $a$: $z = f(t) = z_0 \cdot a^t = z_0 \cdot e^{kt}$
-Eigenschaft: \oldkey{relative Zunahme konstant}: $\frac{z(t + s)}{z(t)} = \frac{z_0 \cdot a^{t + s}}{z_0 \cdot a^t} = a^s$
-
-\Def Eindeutige Inverse zu $\exp$ heisst (\oldkey{natürlicher}) \oldkey{Logarithmus}: $\log(x): \RR^+ \to \RR$
-
-\Satz Logarithmus $\log: \RR^+ \to \RR$ ist bijektiv, streng monoton wachsend, stetig und:
-\vspace{-0.6em}
-\begin{itemize}
-    \item $\log(1) = 0$
-    \item $\log(x^{-1}) = -\log(x) \, \forall x \in \RR^+$
-    \item $\log(x \cdot y) = \log(x) + \log(y) \, \forall x,y \in \RR^+$
-\end{itemize}
-
-\Def $g(x) = s(u(x)) = s \circ u(x)$: \oldkey{zusammengesetzte Funktion}. $s$: \oldkey{äussere Funk.}. $u$: \oldkey{innere Funk.}
-
-\Satz Für trigonometrische Funktionen gilt:
-\vspace{-0.6em}
-\begin{itemize}
-    \item $\sin(x)^2 + \cos(x)^2 = 1 \, \forall x \in \RR$
-    \item $\sin$, $\cos$ und $\tan$ sind \oldkey{periodische} Funktionen
-    \item $\tan$ hat für $\omega = \pm \frac{(2n+1)\pi}{2}$, $n \in \NN$ eine \oldkey{vertikale Asymptote}
-    \item $\sin$ ist \oldkey{ungerade}, d.h. $\sin(-x) = -\sin(x)$
-    \item $\cos$ ist \oldkey{gerade}, d.h. $\cos(-x) = \cos(x)$
-\end{itemize}
-
-\Def $f(t) = A \sin(B(t+h)) + C$ oder $f(t) = A\cos(B(t+h))+C$ sind \oldkey{Sinusschwingungen}/\oldkey{Sinuswellen} und:
-\vspace{-0.6em}
-\begin{itemize}
-    \item $|A|$ heisst \oldkey{Amplitude}
-    \item $|B|^{-1} \cdot 2\pi$ nennen wir \oldkey{Periode}
-    \item $|h|$ ist die \oldkey{Phasenverschiebung}
-    \item $|C|$ wird \oldkey{Mittelwert} genannt
-\end{itemize}
-
-\Def $y = f(x) = k\cdot x^p$, $k,p \in \RR$, heisst \oldkey{Potenzfunktion}
-
-\Def $y = f(x) = \sum_{s=0}^{n} a_s x^s$, $n \in \NN$ und alle $a_s \in \RR$, heisst \oldkey{Polynom}.
-$a_s$ heissen \oldkey{Koeffizienten}, $n$ ist der \oldkey{Grad} des Polynoms.
-
-\Def $y = f(x) = \frac{p(x)}{q(x)}$, $p(x)$ und $q(x)$ Polynome, heisst \oldkey{rationale F.}
-
 \subsection{Stetigkeit}
 
 \Def $f: \DD(f) \to \RR$ \oldkey{an der Stelle $x_0$ stetig} wenn:
@@ -190,18 +108,10 @@ Es gibt ein $x \in [a, b]$ mit $f(x) = c$
 \Kor $f: I \subset \RR \to \RR$ stetig, $a, b \in I$ mit $f(a) \le 0$ und $f(b) \ge 0$.
 $f$ hat mindestens eine Nullstelle zwischen $a$ und $b$
 
-\Def ein beschränktes und abgeschlossenes Intervall ist \oldkey{kompakt}
+\Def Beschränktes und abgeschlossenes Intervall ist \oldkey{kompakt}
 
 \Satz $[a, b]$ kompakt, $(x_n)_{n\in\NN_0}$ in $[a, b]$.
 Dann existiert eine Teilfolge $(x_{n_k})_{k\in\NN_0}$ mit $\lim\limits_{k\to\infty} x_{n_k} = x_0$ mit $x_0 \in [a, b]$
-
-\Def $f: D \subset \RR \to \RR$, $x_0 \in D$. Dann liegt an der Stelle $x_0$ ein
-\vspace{-0.6em}
-\begin{itemize}
-    \item \oldkey{lokales Maximum} falls $f(x_0) \ge f(x)$ für alle $x \in D$
-    \item \oldkey{lokales Minimum} falls $f(x_0) \le f(x)$ für alle $x \in D$
-    \item \oldkey{lokales Extremum} falls lokales Minimum oder Maximum
-\end{itemize}
 
 \Satz: \oldkey{Stetige Funktion auf kompaktem Intervall}: $f: I \subset \RR \to \RR$ stetig,
 $I$ kompakt. $f$ beschränkt und $f$ nimmt max und min auf $I$ an,

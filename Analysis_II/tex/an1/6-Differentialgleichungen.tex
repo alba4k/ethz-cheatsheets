@@ -20,69 +20,6 @@ $y(x) = C_1 y_1(x) + C_2 y_2(x)$, $C_1, C_2 \in \RR$ ist auch eine Lösung.
 \oldkey{Fundamentallösungen} $y_1(x), \ldots, y_n(x)$ so dass die allgemeine Lösung gegeben ist durch
 $y(x) = C_1 y_1(x) + \ldots + C_n y_n(x)$, $C_1, \ldots, C_n \in \RR$
 
-\subsection{Lösen einer linearen, homogenen DG}
-
-Gegeben $a_n u^{(n)}(x) + \ldots + a_0 u(x) = 0$. Der \oldkey{Ansatz} $u(x) = e^{\lambda x}$
-(Eulerscher Ansatz) führt uns zur \oldkey{charakteristischen Gleichung}
-$a_n \lambda^n + \ldots + a_1 \lambda + a_0 = 0$ und das \oldkey{charakteristische Polynom}
-$p(\lambda) = a_n \lambda^n + \ldots + a_1 \lambda + a_0$.
-
-Nun für die allgemeine Lösung der DG:
-\vspace{-0.6em}
-\begin{itemize}
-    \item Falls alle $r$ Nullstellen $\lambda_i$ von $p(\lambda)$ reell mit Multiplizität $m_i$:
-    $u(x) = \sum_{i=1}^{r} \left(\sum_{p=0}^{m_i-1} C_{ip}x^pe^{\lambda_i x}\right)$
-    \item Falls $r$ reelle Nullstelle und $s$ \textit{Paare} komplexer Nullstellen ($a_j \pm ib_j$)
-    mit Multiplizität $m_i$:
-    $u(x) = \sum_{i=1}^{r}\left(\sum_{p=0}^{m_i - 1}C_{ip} x^p e^{\lambda_i x}\right) + \sum_{j=1}^{s} \left(\sum_{q=0}^{m_j-1}(A_{jq} x^q e^{a_j x} \sin(b_j x) + B_{jq} x^q e^{a_j x} \cos(b_j x))\right)$
-\end{itemize}
-
-In der allgemeinen Lösung einer DG $n$-ter Ordnung tauchen \oldkey{$n$ Konstanten} auf.
-
-Wollen wir also aus der allgemeinen Lösung \textit{eine} Funktion auswählen, so müssen wir \oldkey{$n$ Informationen vorgeben}
-
-$\to$ Zwei Strategien
-\vspace{-0.6em}
-\begin{itemize}
-    \item \oldkey{Randwertproblem}: Wir geben die Informationen an \textit{zwei unterschiedlichen Stellen} vor, z.B., im fall $n = 2$,
-    $$u(t_0) = u_0 \hspace{20pt} u(t_1) = u_1 \hspace{20pt} t_0 \ne t_1$$
-    \item \oldkey{Anfangswertproblem}: Wir geben an \textit{einer Stelle} die Informationen vor, z.B., im fall $n = 2$,
-    $$u(t_0) = u_0 \hspace{20pt} u'(t_0) = v_0 \hspace{20pt} t_0 \ne t_1$$
-\end{itemize}
-
-\subsection{Aufstellen von Differentialgleichungen}
-
-\subsubsection{Typische Situation}
-
-Gegeben Geburtenrate $B(t)$ und Sterberate $T(t)$, wie entwickelt sich Bevölkerung $y(t)$?
-
-Wie verändert sich $y(t)$ in einem kleinen Zeitintervall $\Delta t$?
-\vspace{-0.6em}
-\begin{itemize}
-    \item Zuwachs: $B(t) \cdot \Delta t$
-    \item Abnahme: $T(t) \cdot \Delta t$
-    \item Nettobilanz: $y(t + \Delta t) = y(t) + B(t) \cdot \Delta t - T(t) \cdot \Delta t$
-\end{itemize}
-
-Was ist die Differenz zwischen nahe den Werten, falls die Zeiten nahe beieinander sind?
-$$\Delta y = y(t + \Delta t) - y(t) = B(t) \cdot \Delta t - T(t) \cdot \Delta t $$
-
-Was ist die proportionale Veränderung?
-$$\frac{\Delta y}{\Delta t} = \frac{y(t + \Delta t) - y(t)}{\Delta t} = B(t) - T(t)$$
-
-Was passiert im Grenzwert $\Delta t \to 0$?
-$$\frac{dy}{dt} = \lim_{\Delta t \to 0} \frac{\Delta y}{\Delta t} = \lim_{\Delta t \to 0}\frac{y(t + \Delta t) - y(t)}{\Delta t} = B(t) - T(t)$$
-
-Also ist die gesuchte Differentialgleichung
-$$y'(t) = B(t) - T(t)$$
-
-\subsubsection{Mechanische Probleme}
-
-Hier ist zu beachten, dass das Problem meist über die involvierten Kräfte beschieben werden kann.
-Für jede Kraft $F$ gilt
-$$F = m \cdot y'' = m \cdot a$$
-wobei $y$ die Position des betrachteten Körpers und $a$ dessen Beschleunigung sind.
-
 \subsection{Teil 2}
 
 \begin{itemize}
