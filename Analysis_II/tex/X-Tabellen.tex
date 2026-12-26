@@ -1,7 +1,9 @@
 \section*{Tabellen und Graphen \texorpdfstring{$\star$}{*}}
 
+% ---------------- ANALYSIS I ----------------
+
 \begin{minipage}{\linewidth}
-\Tab Spezielle Werte der Trigonometrischen Funktionen
+\Tab Spezielle Werte der \oldkey{Trigonometrischen Funktionen}
 
 \begin{tabular}{l | c c c c c c}
     $\theta$ (rad) & $0$ & $\frac{\pi}{6}$ & $\frac{\pi}{4}$ & $\frac{\pi}{3}$ & $\frac{\pi}{2}$ & $\pi$ \\[1ex]
@@ -14,7 +16,7 @@
 \end{minipage}
 
 \begin{minipage}{\linewidth}
-\Tab Wichtige Grenzwerte
+\Tab Wichtige \oldkey{Grenzwerte}
 
 \begin{tabular}{l c r}
     $\lim f(x)$ & Grenzwert $L$ & Bedingung \\
@@ -45,7 +47,7 @@
 \end{minipage}
 
 \begin{minipage}{\linewidth}
-\Tab Wichtige Maclaurin-Reihen
+\Tab Wichtige \oldkey{Maclaurin-Reihen}
 
 \begin{tabular}{l c c r}
     $f(x)$ & Entwicklung & Summenform & Bedingung \\
@@ -67,7 +69,7 @@
 \end{minipage}
 
 \begin{minipage}{\linewidth}
-\Tab Ableitungen und Stammfunktionen
+\Tab \oldkey{Ableitungen und Stammfunktionen}
 
 \begin{tabular}{l c r}
     $f(x)$ & $f'(x)$ & $\int f(x) \, dx (+ C)$ \\
@@ -96,7 +98,7 @@
 \end{minipage}
 
 \begin{minipage}{\linewidth}
-\Tab Trigonometrische Identitäten
+\Tab \oldkey{Trigonometrische Identitäten}
 
 \begin{tabular}{l l}
     $\sin x = \cos(x - \frac{\pi}{2})$ & $\cos x = \sin(x + \frac{\pi}{2})$ \\[1ex]
@@ -127,3 +129,46 @@
     $\cosh(2x) = \cosh^2 x + \sinh^2 x$ & $e^{ix} = \cos x + i \sin x$ \\
 \end{tabular}
 \end{minipage}
+
+% ---------------- ANALYSIS II ----------------
+
+\begin{minipage}{\linewidth}
+\Tab \key{Koordinatentransformationen}: Polar, Zylinder, Kugel \\
+$r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ ``vertikal''
+
+\begingroup
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{c c c}
+    $(x, y, z)$ & $J_\varphi = D\varphi$ & $|\det(D\varphi)|$  \\[1ex]
+    \hline \\[-1ex]
+    $\begin{pmatrix}
+        r\cos\phi \\
+        r\sin\phi
+    \end{pmatrix}$ & $\begin{bmatrix}
+        \cos\phi & -r\sin\phi \\
+        \sin\phi &  r\cos\phi
+    \end{bmatrix}$ & $r$ \\[3ex]
+    \hline \\[-1ex]
+    $\begin{pmatrix}
+        r\cos\phi \\
+        r\sin\phi \\
+        z
+    \end{pmatrix}$ & $\begin{bmatrix}
+        \cos\phi & -r\sin\phi & 0 \\
+        \sin\phi &  r\cos\phi & 0 \\
+        0 & 0 & 1
+    \end{bmatrix}$ & $r$ \\[5ex]
+    \hline \\[-1ex]
+    $\begin{pmatrix}r\cos\phi\cos\theta \\
+        r\sin\phi\cos\theta \\
+        r\sin\theta
+    \end{pmatrix}$ & $\begin{bmatrix}
+        \cos\phi\cos\theta & -r\sin\phi\cos\theta & -r\cos\phi\sin\theta \\
+        \sin\phi\cos\theta &  r\cos\phi\cos\theta & -r\sin\phi\sin\theta \\
+        \sin\theta           & 0                       & r\cos\theta
+    \end{bmatrix}$ & $r^2\cos\theta$ \\
+\end{tabular}
+\endgroup
+
+\end{minipage}
+

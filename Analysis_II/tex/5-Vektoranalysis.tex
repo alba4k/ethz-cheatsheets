@@ -1,0 +1,107 @@
+\section{Vektoranalysis}
+
+\subsection{Parametrisierung}
+
+\Def \key{Parametrisierung} ist Beschreibung als Funkt. in den \key{Parametern}
+
+\Def $t \in [a, b] \mapsto x(t) \in \Rn$ stetig diff.bare Parametrisierung einer Kurve.
+\key{momentane Geschwindigkeit} ist $\vec{v}(t) := \frac{d\vec{x}(t)}{dt} = \vec{x}'(t) = \begin{pmatrix}
+    x_1'(t) \\ \vdots \\ x_n'(t)
+\end{pmatrix}$ \\
+$\vec{v}$ zeigt immer Richtung der Bewegung und ist tangential zur beschriebenen Kurve \\
+\key{momentane Schnelligkeit} ist $||\vec{v}(t)|| := \sqrt{\sum_{k=1}^n\left(\frac{dx_k(t)}{dt}\right)^2}$ \\
+\key{momentane Beschleunigung} ist $\vec{a}(t) = \frac{d\vec{v}(t)}{dt} = \vec{v}'(t) = \begin{pmatrix}
+    x_1''(t) \\ \vdots \\ x_n''(t)
+\end{pmatrix}$
+
+\Def $t \in [a, b] \mapsto x(t) \in \Rn$ stetig diff.bare Parametrisierung einer Kurve.
+\key{Länge} der Kurve ist $\displaystyle L := \int_a^b ||\vec{x}'(t)||dt$ (unabh. von Parametris.)
+
+\Def $(s, t) \in B \mapsto x(s, t) \in \Rn (n \ge 2)$ stetig diff.bare Parametrisierung.
+\key{Gramsche Determinante} $Gram(v_s, v_t) := \det \begin{bmatrix}
+    v_s \cdot v_s & v_s \cdot v_t \\ v_t \cdot v_s & v_t \cdot v_t
+\end{bmatrix}$ wobei $v_s := \frac{\partial x}{\partial s}$ und $v_t := \frac{\partial x}{\partial t}$
+
+\Satz $(s, t) \in B \mapsto x(s, t) \in \RR^3$. Dann $Gram(v_s, v_t) = ||v_s \times v_t||^2$
+
+\Def $(s, t) \in B \mapsto x(s, t) \in \Rn (n \ge 2)$ stetig diff.bare Parametrisierung.
+\key{Flächeninhalt} $F := \displaystyle \int_B \sqrt{Gram(v_s, v_t)} ds \, dt$
+
+\subsection{Vektorfelder}
+
+\Def \key{Vektorfeld} mit Definitionsbereich $B \subseteq \Rn$ ist $V: B \to \Rn$, $x \mapsto V(x) = \begin{pmatrix}
+    v_1 \\ \vdots \\ v_n
+\end{pmatrix} = \sum_{k=1}^n v_k e_k$. \\
+Vektor in $C^k$, wenn jede Komponente in $C^k$
+
+\Def $B \subseteq \Rn$ offen, $V(x)$ stetiges Vektorfeld auf B, $\gamma: [a, b] \to B$ stückweise stetig diff.bar.
+$a = t_0 < \cdots < t_n = b$, sodass $t \mapsto \gamma(t)$ auf jedem $[t_i, t_{i+1}]$ stetig diff.bar.
+\key{Linienintegral}/\key{Wegintegral} von V entlang $\gamma$ ist
+$$\int_\gamma V \cdot ds := \int_a^b V(\gamma(t)) \cdot \dot{\gamma}(t) dt$$
+Für $V(x, y) = \begin{pmatrix}
+    P(x, y) \\ Q(x, y)
+\end{pmatrix} \in \RR^2$, $ds = \begin{pmatrix}
+    dx \\ dy
+\end{pmatrix}$, $\dot{\gamma}(t) = \begin{pmatrix}
+    \dot{\gamma}_1 \\ \dot{\gamma}_2
+\end{pmatrix}$:
+$$\int_\gamma P(x, y) dx + Q(x, y) dy := \int_a^b (P(\gamma(t)) \frac{d\gamma_1}{dt} + Q(\gamma(t)) \frac{d\gamma_2}{dt}) dt$$
+
+\Satz $B \subseteq \Rn$ offen, $V(x)$ stetig auf $B$, $\gamma: [a, b] \to B$ stückweise stetig diff.bare Kurve. Dann
+\begin{itemize}
+    \item $\displaystyle\Big| \int_\gamma V \cdot ds \Big| \le L(\gamma) \sup\left\{||V(\gamma(t))|| \, \Big| \, a \le t \le b\right\}$
+    \item Für $\psi: [c,d] \to [a,b]$ stückweise stetig diff.barer monoton wachsender Homöomorphismus,
+          $\tilde{\gamma} = \gamma \circ \psi$:
+          $\displaystyle \int_{\tilde{\gamma}}V \cdot ds = \int_\gamma V \cdot ds$
+    \item $-\gamma: t \mapsto \gamma(-t)$, $-b \le t \le -a$. Dann
+          $\displaystyle \int_{-\gamma} V \cdot ds = -\int_\gamma V \cdot ds$
+\end{itemize}
+
+\Def $\gamma_1, \ldots, \gamma_k$ definiert auf $[t_0, t_1], \ldots, [t_{k-1}, t_k]$ stückweise stetig diff.bare Kurven mit $\gamma_i(t_i) = \gamma_{i+1}(t_i)$.
+Dann \key{Summe der Kurven}:
+$$(\gamma_1 + \cdots + \gamma_k)(t) := \begin{cases} 
+  \gamma_1(t) \hspace{10pt} t \in [t_0, t_1] \\
+  \vdots \\
+  \gamma_k(t) \hspace{10pt} t \in [t_{k-1}, t_k]
+\end{cases}$$
+
+\Def $\gamma_1, \ldots, \gamma_k$ definiert auf $[t_0, t_1], \ldots, [t_{k-1}, t_k]$ stückweise stetig diff.bare Kurven mit $\gamma_i(t_i) = \gamma_{i+1}(t_i)$.
+Dann ist \key{Kette der Kurven} (Kann nicht ausgewertet werden! Keine Summe!) ganzzahlige Linearkombination davon:
+$\gamma := \sum_{i=1}^kk_i \gamma_i \hspace{10pt} k_i \in \ZZ$ \\
+Linienintegral entlang der Kette ist
+$\displaystyle\int_\gamma V \cdot ds := \sum_{i=1}^k k_i \int_{\gamma_i} V \cdot ds$
+
+\Def $B \subseteq \RR^3$ offen, $\rho: B \to \RR$ stetig, $p: (s, t) \in G \mapsto p(s,t) \in B$ stetig diff.bar (parametrisiert $F \subseteq B$).
+\key{Oberflächenintegral} von $\rho$ über Fläche $F$:
+$$\int_F \rho \, d\sigma = \int_G \rho(p(s,t)) || p_s \times p_t || \, d\mu$$
+
+\Def $B \subseteq \RR^3$ offen, $V$ stetiges Vektorfeld auf $B$, $p: (s, t) \in G \mapsto p(s,t) \in B$ stetig diff.bar (parametrisiert $F \subseteq B$).
+\key{Flussintegral} von $V$ über Fläche $F$:
+$$\int_F V \cdot n \, d\sigma = \int_G V(p) \cdot \frac{p_s \times p_t}{||p_s \times p_t||} ||p_s \times p_t|| \, d\mu = \int_G V(p) \cdot (p_s \times p_t) \, d\mu$$
+
+\Def $\Omega \subseteq \Rn$, $V \in C^0(\Omega, \Rn)$ \key{konservativ}, falls für alle stückweise stetig diff.bare Wege $\gamma \in C^1_{pw}([a, b], \Omega)$ mit $\gamma(a) = \gamma(b)$ $\displaystyle \int_\gamma V \cdot ds = 0$
+
+\Satz $\Omega \subseteq \Rn$, $V \in C^0(\Omega, \Rn)$ Vektorfeld. Folgendes äquivalent:
+\begin{itemize}
+    \item $V$ konservativ
+    \item $\exists$ \key{Potentialfunktion} $f \in C^1(\Omega)$ mit $V = \nabla f$
+    \item \key{Integrabilitätsbedingung} (nur falls $n = 2$, $\Omega$ einfach zusammenh., $V \in C^1$): $rot(V) := \partial_x(V_2) - \partial_y(V_1) = 0$
+\end{itemize}
+
+\Satz \key{von Green}: $\Omega \in C^1_{pw}(\RR^2)$ beschr, $V \in C^1(\overline{\Omega}, \RR^2)$.
+Wenn $\partial\Omega$ so parametriert wird, dass $\Omega$ zur Linken liegt:
+$$\int_\Omega rot(V) \, d\mu := \int_\Omega (\partial_x V_2 - \partial_yV_1) \, d\mu = \int_{\partial \Omega} V \cdot ds$$
+
+\Satz \key{von Gauss}: $\Omega \in C^1_{pw}(\RR^3)$ beschr., $V \in C^1(\overline{\Omega}, \RR^3)$.
+Dann, wenn $n$ die äussere Normale ist,
+$$\int_\Omega div(V) \, d\mu := \int_\Omega (\partial_x V_1 + \partial_y V_2 + \partial_z V_3) \, d\mu = \int_{\partial\Omega}V \cdot n \, d\sigma$$
+
+\Satz \key{Partielle Integration}: $\Omega \in C^1_{pw}(\RR^3)$ beschr., $V \in C^1(\overline{\Omega}, \RR^3)$, $f \in C^1(\overline{\Omega})$.
+$$\int_\Omega \nabla f \cdot \vec{V} \, d\mu = \int_{\partial\Omega}(f \vec{V}) \cdot \vec{n} \, d\sigma - \int_\Omega f div(\vec{V}) \,d\mu$$
+
+\Satz \key{von Stokes}: $S \in C^1_{pw}(\RR^3)$ Fläche, $V \in C^1(W, \RR^3)$ in Umgebung $W$ von $S$, $\partial S$ so orientiert, dass $S$ von $n$ aus gesehen, zur Linken liegt. Dann
+$$\int_S rot(V) \cdot n \, d\sigma := \int_S \begin{pmatrix}
+    \frac{\partial}{\partial y} V_3 - \frac{\partial}{\partial z} V_2 \\
+    \frac{\partial}{\partial z} V_1 - \frac{\partial}{\partial x} V_3 \\
+    \frac{\partial}{\partial x} V_2 - \frac{\partial}{\partial y} V_1
+\end{pmatrix} \cdot n \, d\sigma = \int_{\partial S} V \cdot \, ds$$

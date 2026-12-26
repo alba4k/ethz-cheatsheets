@@ -24,14 +24,15 @@ $$\nabla f(x) := \begin{pmatrix}
     \partial_1 f(x) \\ \vdots \\ \partial_n f(x)
 \end{pmatrix} = J^\top$$
 
-\Satz $U \subseteq \Rn$ offen, $f: U \to \Rm$. Falls alle $\partial_i f$ auf $U$ existieren und stetig,
-dann $f$ auf $U$ diff.bar
+\Def $U \subseteq \Rn$ offen, $f: U \to \Rm$, $k \ge 1$. Falls alle $\partial_i f$ auf $U$ existieren und in $C^{k-1}(U, \Rm)$,
+f \key{$k$-fach stetig diff.bar}: $f \in C^k(U, \Rm)$. $C^0(U, \Rm)$ sind stetige Funkt., $C^\infty(U, \Rm) = \cap_{k \ge 1} C^k(U, \Rm)$ sind \key{glatte Funkt.}
 
-\Def $U \subseteq \Rn$ offen, $f: U \to \Rm$. Falls alle $\partial_i f$ auf $U$ existieren und stetig,
-f \key{stetig diff.bar}: $f \in C^1(U, \Rm)$, $f \in C^1(U)$ falls $m=1$
-
-\Def $U \subseteq \Rn$ offen, $f: U \to \Rm$, $k > 1$. Falls alle $\partial_i f$ auf $U$ existieren und in $C^{k-1}(U, \Rm)$,
-f \key{$k$-fach stetig diff.bar}: $f \in C^k(U, \Rm)$. $C^0(U, \Rm)$ sind stetiger Funkt., $C^\infty(U, \Rm) = \cap_{k \ge 1} C^k(U, \Rm)$ sind \key{glatter Funkt.}
+\Satz $\star$ \key{Hierarchie}: $f \in C^1 \implies f$ diff.bar $\implies f$ stetig und alle $\partial_v f$ ex. (mit $\partial_v f = Df_x(v) = \nabla f \cdot v$) \\
+Umkehrungen \textbf{falsch}:
+\begin{itemize}
+    \item diff.bar $\not\Rightarrow C^1$: $x^2\sin(1/x)$, $f(0) = 0$
+    \item alle $\partial_i f$ ex. $\not\Rightarrow$ stetig: $\frac{xy}{x^2+y^2}$, $f(0,0) = 0$
+\end{itemize}
 
 \Satz \key{Satz von Schwarz}: $U \subseteq \Rn$ offen, $f \in C^2(U, \Rm)$. $\partial_i\partial_j f = \partial_j\partial_i f$ $\forall i,j$
 
@@ -110,7 +111,7 @@ Spur davon ist \key{Laplace-Operator}: $\Delta f(x) := \text{tr} Hf(x) = \sum_{i
     \item Falls $Hf(x_0)$ degeneriert, dann inkonklusiv
 \end{itemize}
 
-\Satz Die matrix $H = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \in \RR^{2 \times 2}$ ist:
+\Satz Die symmetrische Matrix $H = \begin{bmatrix} a & b \\ b & d \end{bmatrix} \in \RR^{2 \times 2}$ ist:
 \begin{itemize}
     \item positiv definit, falls $det H = ad - b^2 > 0$ und $a > 0$
     \item negativ definit, falls $det H > 0$ und $a < 0$
@@ -130,7 +131,7 @@ Spur davon ist \key{Laplace-Operator}: $\Delta f(x) := \text{tr} Hf(x) = \sum_{i
 $M := \{x \in U \, | \, g_1(x) = \cdots = g_k(x) = 0\} \ne \varnothing$, $f \vert_M$ hat in $x_0$ lok. Extremum, $\nabla g_i$ lin. unabhängig.
 Dann $\nabla f(x_0)$ Linearkombination von $\nabla g_1(x_0), \ldots, \nabla g_k(x_0)$.
 
-\Def $S \subseteq \Rn$ ist \key{$k$-dimensionales Untermannigfaltigkeit der Klasse $C^m$}, $m \ge 1$, falls für alle $x_0 \in S$ eine Umgebung (Ball)
+\Def $S \subseteq \Rn$ ist \key{$k$-dimensionale Untermannigfaltigkeit der Klasse $C^m$}, $m \ge 1$, falls für alle $x_0 \in S$ eine Umgebung (Ball)
 $W$ und Diffeomorphismus $\psi \in C^m(W, \Rn)$ von $W$ auf $V := \psi(W) \subseteq \Rn$ ex. mit
 $$\psi(W \cap S) = V \cap (\RR^k \times \{0\})$$
 
