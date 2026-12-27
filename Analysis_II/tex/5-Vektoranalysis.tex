@@ -106,20 +106,19 @@ $$\int_C V \cdot ds = f(B) - f(A)$$
 
 \Satz $\star$ $f, V \in C^2$. Es gelten $rot(\nabla f) = 0$ und $div(rot(V)) = 0$
 
-\Satz \key{von Green}: $\Omega \in C^1_{pw}(\RR^2)$ beschr, $V \in C^1(\overline{\Omega}, \RR^2)$.
+\Satz \key{Green}: $\Omega \in C^1_{pw}(\RR^2)$ beschr, $V \in C^1(\overline{\Omega}, \RR^2)$.
 Wenn $\partial\Omega$ so parametriert wird, dass $\Omega$ zur Linken liegt:
 $$\int_\Omega rot(V) \, d\mu := \int_\Omega (\partial_x V_2 - \partial_yV_1) \, d\mu = \int_{\partial \Omega} V \cdot ds$$
 
-\Kor$\star$ $\mu(\Omega) = \int_{\partial\Omega} x \, dy = -\int_{\partial\Omega} y \, dx = \frac{1}{2}\int_{\partial\Omega} x \, dy - y \, dx$
+\Kor$\star$ $\mu(\Omega) = \displaystyle\int_{\partial\Omega} x \, dy = -\int_{\partial\Omega} y \, dx = \frac{1}{2}\int_{\partial\Omega} x \, dy - y \, dx$
 
-\Satz \key{von Gauss}: $\Omega \in C^1_{pw}(\RR^3)$ beschr., $V \in C^1(\overline{\Omega}, \RR^3)$.
-Dann, wenn $n$ die äussere Normale ist,
+\Satz \key{Gauss}: $\Omega \in C^1_{pw}(\RR^3)$ beschr., $V \in C^1(\overline{\Omega}, \RR^3)$, $n$ äussere Normale.
 $$\int_\Omega div(V) \, d\mu := \int_\Omega (\partial_x V_1 + \partial_y V_2 + \partial_z V_3) \, d\mu = \int_{\partial\Omega}V \cdot n \, d\sigma$$
 
 \Satz \key{Partielle Integration}: $\Omega \in C^1_{pw}(\RR^3)$ beschr., $V \in C^1(\overline{\Omega}, \RR^3)$, $f \in C^1(\overline{\Omega})$.
 $$\int_\Omega \nabla f \cdot \vec{V} \, d\mu = \int_{\partial\Omega}(f \vec{V}) \cdot \vec{n} \, d\sigma - \int_\Omega f div(\vec{V}) \,d\mu$$
 
-\Satz \key{von Stokes}: $S \in C^1_{pw}(\RR^3)$ Fläche, $V \in C^1(W, \RR^3)$ in Umgebung $W$ von $S$, $\partial S$ so orientiert, dass $S$ von $n$ aus gesehen, zur Linken liegt. Dann
+\Satz \key{Stokes}: $S \in C^1_{pw}(\RR^3)$ Fläche, $V \in C^1(W, \RR^3)$ in Umgebung $W$ von $S$, $\partial S$ so orientiert, dass $S$ von $n$ aus gesehen, zur Linken liegt. Dann
 $$\int_S rot(V) \cdot n \, d\sigma := \int_S \begin{pmatrix}
     \frac{\partial}{\partial y} V_3 - \frac{\partial}{\partial z} V_2 \\
     \frac{\partial}{\partial z} V_1 - \frac{\partial}{\partial x} V_3 \\

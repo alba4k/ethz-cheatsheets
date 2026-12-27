@@ -167,3 +167,38 @@
     \end{enumerate}
 \end{enumerate}
 \end{minipage}
+
+\begin{minipage}{\linewidth}
+\Bsp \key{Inhalt Parametrisierte Kurve} / \key{Satz von Green}: $\gamma: \left[-\frac{\pi}{2}, \frac{3\pi}{2}\right] \to \RR^2$,
+$\gamma(t) = \begin{pmatrix}
+    1 + \sin t \\ \cos t (1 + \sin t)
+\end{pmatrix}$, $\Omega$ Inhalt der Parametrisierte Kurve.
+\begin{enumerate}
+    \item $\gamma$ im Uhrzeigersinn, also: $\mu(\Omega) = -\displaystyle\int_{\partial\Omega} y \, dx = \int_{\gamma} y \, dx$
+    \item $\gamma(t) = (x(t), y(t)) := \begin{pmatrix}1 + \sin t \\ \cos t (1 + \sin t)\end{pmatrix}$, $\frac{dx}{dt} = \cos t$
+    \item Man kann das Wegintegral durch diese Parametrisierung lösen:
+
+    \smallskip
+    \begin{minipage}[c]{0.36\linewidth}
+        \centering
+        \begin{tikzpicture}[scale=1, font=\small, >=stealth]
+          \fill[red!15] plot[domain=-90:270, samples=121, variable=\t]
+            ({1+sin(\t)}, {cos(\t)*(1+sin(\t))}) -- cycle;
+          \draw[->] (-0.3,0) -- (2.7,0) node[above, inner sep=2pt] {$x$};
+          \draw[->] (0,-1.6) -- (0,1.8) node[right, inner sep=1pt] {$y$};
+          \draw[red, thick] plot[domain=-90:270, samples=121, variable=\t]
+            ({1+sin(\t)}, {cos(\t)*(1+sin(\t))}) -- cycle;
+          \node at (1.3,0.5) {$\Omega$};
+          \node[below right, inner sep=2pt] at (2,0) {$2$};
+        \end{tikzpicture}
+    \end{minipage}
+    $\begin{aligned}
+        \int_{\gamma} y \, dx &= \int_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} y(t) x'(t) \, dt \\
+                    &= \int_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \cos^2 t (1 + \sin t) \, dt \\
+                    &= \int_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \cos^2 t \, dt \\
+                    &= \int_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \frac{1 + \cos(2t)}{2} \, dt \\
+                    &= \left[\frac{t}{2} + \frac{\sin(2t)}{4}\right]_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \\
+                    &= \frac{3\pi}{4} + \frac{\pi}{4} = \pi
+    \end{aligned}$
+\end{enumerate}
+\end{minipage}
