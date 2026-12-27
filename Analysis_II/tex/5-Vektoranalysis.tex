@@ -79,7 +79,8 @@ $$\int_F \rho \, d\sigma = \int_G \rho(p(s,t)) || p_s \times p_t || \, d\mu$$
 \key{Flussintegral} von $V$ über Fläche $F$:
 $$\int_F V \cdot n \, d\sigma = \int_G V(p) \cdot \frac{p_s \times p_t}{||p_s \times p_t||} ||p_s \times p_t|| \, d\mu = \int_G V(p) \cdot (p_s \times p_t) \, d\mu$$
 
-\Def $\Omega \subseteq \Rn$, $V \in C^0(\Omega, \Rn)$ \key{konservativ}, falls für alle stückweise stetig diff.bare Wege $\gamma \in C^1_{pw}([a, b], \Omega)$ mit $\gamma(a) = \gamma(b)$ $\displaystyle \int_\gamma V \cdot ds = 0$
+\Def $\Omega \subseteq \Rn$, $V \in C^0(\Omega, \Rn)$ \key{konservativ}, falls für alle stückweise stetig diff.bare Wege
+$\gamma \in C^1_{pw}([a, b], \Omega)$ mit $\gamma(a) = \gamma(b)$: $\displaystyle \int_\gamma V \cdot ds = 0$
 
 \Satz $\Omega \subseteq \Rn$, $V \in C^0(\Omega, \Rn)$ Vektorfeld. Folgendes äquivalent:
 \begin{itemize}
@@ -87,10 +88,11 @@ $$\int_F V \cdot n \, d\sigma = \int_G V(p) \cdot \frac{p_s \times p_t}{||p_s \t
     \item $\exists$ \key{Potentialfunktion} $f \in C^1(\Omega)$ mit $V = \nabla f$
 \end{itemize}
 
-\Satz $V \in C^1(\Omega, \Rn)$ konservativ. \key{Integrabilitätsbedingung} $\partial_i V_j = \partial_j V_i \ \forall i,j$
+\Satz $V \in C^1(\Omega, \Rn)$ konservativ. \key{Integrabilitätsbedingung} $\partial_i V_j = \partial_j V_i \; \forall i,j$
 (in $\RR^2, \RR^3$: $rot(V) = 0$). Umkehrung gilt, falls $\Omega$ einfach zusammenhängend
 
-\Satz $\star$ \key{Potential finden}: $f = \int V_1 \, dx + c(y,z)$, nach $y$ ableiten, $= V_2$ setzen $\implies c$ bestimmen, usw.
+\Satz $\star$ \key{Wegintegral mit konservatives Feld}: $V$ konservatives Vektorfeld mit Potentialfunktion $f$, Kurve $C$ hat startpunkt $A$ und endpunkt $B$:
+$$\int_C V \cdot ds = f(B) - f(A)$$
 
 \Def $\star$ \key{Differentialoperatoren}: $div(V) := \nabla \cdot V = \sum_{i=1}^{n} \partial_i V_i$, $rot(V) := \nabla \times V$ (in $\RR^3$), $\Delta f := div(\nabla f) = \sum_{i=1}^{n} \partial_i^2 f = \text{tr} Hf$
 
