@@ -43,6 +43,11 @@ $$\int_M f(x,y) dx \, dy = \int_{Q_1} F(x) dx = \int_{Q_1} \int_{Q_2} f(x, y) dy
 \Kor $Q = [a_1, b_1] \times \cdots \times [a_n, b_n]$ $n$-dim. Quader, $f: Q \to \RR$ int.bar.
 $$\int_Q f \, d\mu = \int_{a_1}^{b_1}\cdots\int_{a_n}^{b_n} f(x_1, \cdots, x_n) dx_n \ldots dx_1$$
 
+\Satz$\star$ \key{Normalbereich}: $\Omega = \{(x,y) \,|\, a \le x \le b,\ \varphi_1(x) \le y \le \varphi_2(x)\}$, $\varphi_1, \varphi_2$ stetig, $f$ stetig:
+$$\int_\Omega f \, d\mu = \int_a^b \int_{\varphi_1(x)}^{\varphi_2(x)} f(x,y) \, dy \, dx$$
+Analog mit vertauschten Rollen von $x, y$ und in $\RR^3$
+
+
 \Def $B \subseteq \Rn$ \key{Jordan-messbar} falls Quader $Q \subseteq \Rn$ ex. mit $B \subseteq Q$,
 s.d. $\chi_B$ auf $Q$ int.bar ist. \key{Volumen}/\key{Inhalt} von $B$ ist $\displaystyle vol(B) = \mu(B) := \int_Q \chi_B \, d\mu$:
 \key{$n$-dim. Jordan-Mass} von $B$
@@ -79,3 +84,12 @@ $f$ über $\Omega$ int.bar $\iff$ Menge der Unstetigkeitsstellen von $f$ Nullmen
 $f: \varphi(\Omega) \to \RR$ beschr. und int.bar. \\
 Dann $(f \circ \varphi) \cdot |\det(D\varphi)|: \Omega \to \RR$ int.bar und:
 $$\int_{\varphi(\Omega)} f \, d\mu = \int_\Omega (f \circ \varphi) \cdot |\det(D\varphi)| \, d\mu$$
+
+\Def $\star$ $\Omega \subseteq \Rn$ Jordan-messbar, $\mu(\Omega) > 0$, Dichte $\rho: \Omega \to [0, \infty)$ int.bar mit
+\key{Masse} $m := \displaystyle\int_\Omega \rho \, d\mu > 0$. \key{Schwerpunkt} $\bar{x} = (\bar{x}_1, \ldots, \bar{x}_n) \in \Rn$ mit
+$$\bar{x}_i := \frac{1}{m} \int_\Omega x_i \, \rho(x) \, d\mu \hspace{10pt} 1 \le i \le n$$
+Homogen ($\rho \equiv$ konst.): $\displaystyle \bar{x}_i = \frac{1}{\mu(\Omega)} \int_\Omega x_i \, d\mu$ (\key{geometrischer Schwerpunkt}). \\
+
+\Satz $\star$ Symmetrie von $\Omega$ (und $\rho$) bzgl. einer Achse $\implies$ $\bar{x}$ liegt auf dieser Achse
+
+\Satz $\star$ $\int_\RR e^{-x^2} dx = \sqrt{\pi}$ (via $\int_{\RR^2} e^{-(x^2+y^2)}$ in Polarkoord.)

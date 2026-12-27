@@ -85,12 +85,30 @@ $$\int_F V \cdot n \, d\sigma = \int_G V(p) \cdot \frac{p_s \times p_t}{||p_s \t
 \begin{itemize}
     \item $V$ konservativ
     \item $\exists$ \key{Potentialfunktion} $f \in C^1(\Omega)$ mit $V = \nabla f$
-    \item \key{Integrabilitätsbedingung} (nur falls $n = 2$, $\Omega$ einfach zusammenh., $V \in C^1$): $rot(V) := \partial_x(V_2) - \partial_y(V_1) = 0$
 \end{itemize}
+
+\Satz $V \in C^1(\Omega, \Rn)$ konservativ. \key{Integrabilitätsbedingung} $\partial_i V_j = \partial_j V_i \ \forall i,j$
+(in $\RR^2, \RR^3$: $rot(V) = 0$). Umkehrung gilt, falls $\Omega$ einfach zusammenhängend
+
+\Satz $\star$ \key{Potential finden}: $f = \int V_1 \, dx + c(y,z)$, nach $y$ ableiten, $= V_2$ setzen $\implies c$ bestimmen, usw.
+
+\Def $\star$ \key{Differentialoperatoren}: $div(V) := \nabla \cdot V = \sum_{i=1}^{n} \partial_i V_i$, $rot(V) := \nabla \times V$ (in $\RR^3$), $\Delta f := div(\nabla f) = \sum_{i=1}^{n} \partial_i^2 f = \text{tr} Hf$
+
+\Def $\star$ \key{Differentialoperatoren}:
+\begin{itemize}
+    \item \key{Divergenz} $V: \Rn \to \Rn$: $div(V) := \nabla \cdot V = \sum_{i=1}^{n} \partial_i V_i$ (Skalar)
+    \item \key{Rotation} $V: \RR^3 \to \RR^3$: $rot(V) := \nabla \times V = (\partial_2 V_3 - \partial_3 V_2,\ \partial_3 V_1 - \partial_1 V_3,\ \partial_1 V_2 - \partial_2 V_1)^\top$ \\
+          In $\RR^2$: $rot(V) := \partial_1 V_2 - \partial_2 V_1$ (Skalar)
+    \item \key{Laplace} $f: \Rn \to \RR$: $\Delta f := div(\nabla f) = \sum_{i=1}^n \partial_i^2 f = \text{tr}\, Hf$ (Skalar), $\Delta f = 0$: \key{harmonisch}
+\end{itemize}
+
+\Satz $\star$ $f, V \in C^2$. Es gelten $rot(\nabla f) = 0$ und $div(rot(V)) = 0$
 
 \Satz \key{von Green}: $\Omega \in C^1_{pw}(\RR^2)$ beschr, $V \in C^1(\overline{\Omega}, \RR^2)$.
 Wenn $\partial\Omega$ so parametriert wird, dass $\Omega$ zur Linken liegt:
 $$\int_\Omega rot(V) \, d\mu := \int_\Omega (\partial_x V_2 - \partial_yV_1) \, d\mu = \int_{\partial \Omega} V \cdot ds$$
+
+\Kor$\star$ $\mu(\Omega) = \int_{\partial\Omega} x \, dy = -\int_{\partial\Omega} y \, dx = \frac{1}{2}\int_{\partial\Omega} x \, dy - y \, dx$
 
 \Satz \key{von Gauss}: $\Omega \in C^1_{pw}(\RR^3)$ beschr., $V \in C^1(\overline{\Omega}, \RR^3)$.
 Dann, wenn $n$ die äussere Normale ist,

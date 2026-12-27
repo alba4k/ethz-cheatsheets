@@ -1,3 +1,84 @@
 \section{Beispiele \texorpdfstring{$\star$}{*}}
 
-% TODO
+\begin{minipage}{\linewidth}
+\Bsp \key{Koordinatentransformation}: Sei $K = \{(x, y, z) \, | \, x^2 + y^2 + z^2 \le 4 \, \land \, z \ge \sqrt{x^2 + y^2}\}$
+(in der Kugel $r = 2$ und im Kegel $z = \sqrt{x^2 + y^2}$). Lösung von $\displaystyle\int_K z \, d\mu$:
+\begin{enumerate}
+     \item Wähle Koordinaten: $\begin{pmatrix}x \\ y \\ z \end{pmatrix}
+    = \begin{pmatrix}
+        r\cos\phi\cos\theta \\
+        r\sin\phi\cos\theta \\
+        r\sin\theta
+    \end{pmatrix}$%
+    \hfill\smash{%
+    \begin{tikzpicture}[scale=0.75, font=\small, >=stealth, baseline=0.95cm]      \fill[red!15] (0,0) -- (45:2) arc (45:135:2) -- cycle;
+      \draw[->] (-1.5,0) -- (1.7,0) node[above, inner sep=2pt] {$xy$};
+      \draw[->] (0,0) -- (0,2.5) node[right, inner sep=1pt] {$z$};
+      \draw[red, thick] (0,0) -- (45:2) arc (45:135:2) -- cycle;
+      \draw[red, densely dashed] (45:2) arc (0:180:1.414 and 0.25);
+      \draw[red] (45:2) arc (0:-180:1.414 and 0.25);
+      \draw (0.7,0) arc (0:45:0.7);
+      \node at (22.5:1.1) {$\frac{\pi}{4}$};
+      \node[inner sep=1pt] at (1.35,2.1) {$r=2$};
+      \node at (-0.4,0.85) {$K$};
+    \end{tikzpicture}}
+    \item Grenzen:
+    \begin{itemize}
+        \item $r^2 \le 4 \implies r \in [0, 2]$
+        \item $\phi \in [0, 2\pi)$
+        \item $r \sin\theta \ge r\cos\theta \implies \tan\theta \ge 1 \implies \theta \in [\frac{\pi}{4}, \frac{\pi}{2}]$
+    \end{itemize}
+    \item Integral:
+    \begin{align*}
+        \int_K z \, d\mu &= \int_{\varphi^{-1}(K)} r\sin\theta \cdot |\det(J_\varphi)| \,d\mu \\
+                         &= \int_0^2 \int_0^{2\pi} \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} r\sin\theta \cdot r^2\cos\theta \, d\theta \, d\phi \, dr \\
+                         &= \int_0^2 r^3 dr \cdot \int_0^{2\pi} \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \sin\theta\cos\theta \, d\theta \, d\phi \\
+                         &= 4 \cdot 2\pi \cdot \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \sin\theta\cos\theta \, d\theta\\
+                         &= 8\pi \cdot \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \frac{1}{2} \sin(2\theta) \, d\theta \\
+                         &= 8\pi \cdot \frac{1}{2}\left[-\frac{1}{2} \cos(2\theta)\right]_{\frac{\pi}{4}}^{\frac{\pi}{2}} \\
+                         &= 4\pi \cdot \left(-\frac{1}{2}\left(\cos\pi - \cos\frac{\pi}{2}\right)\right) = 4\pi \cdot \frac{1}{2} = 2\pi
+    \end{align*}
+\end{enumerate}
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+\Bsp \key{Oberflächenintegral}, \key{Flussintegral}: Seien $S = \{(x, y, z) \, | \, x^2 + y^2 + z^2 = 4 \, \land \, z \ge \sqrt{x^2 + y^2}\}$
+(Oberfläche der Kugel $r = 2$ im Kegel $z = \sqrt{x^2 + y^2}$), $V(x, y, z) = (y, -x, 1)$. Lösung von $\displaystyle\int_S z \, d\sigma$ und $\displaystyle\int_S V \cdot n \, d\sigma$ ($n$ nach aussen):
+\begin{enumerate}
+    \item Wähle Parametrisierung $p(\phi, \theta) = 2\begin{pmatrix}
+        \cos\phi\cos\theta \\
+        \sin\phi\cos\theta \\
+        \sin\theta
+    \end{pmatrix}$
+    \item Grenzen:
+    \begin{itemize}
+        \item $\phi \in [0, 2\pi)$
+        \item $2 \sin\theta \ge 2\cos\theta \implies \tan\theta \ge 1 \implies \theta \in [\frac{\pi}{4}, \frac{\pi}{2}]$
+    \end{itemize}
+    \item Oberflächenintegral:
+    \begin{align*}
+        \int_S z \, d\sigma &= \int_{p^{-1}(S)} 2\sin\theta \cdot ||p_\phi \times p_\theta || \, d\mu \\
+                            &= \int_0^{2\pi} \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} 2\sin\theta \cdot 4\cos\theta \, d\theta \, d\phi \\
+                            &= 8 \cdot 2\pi \cdot \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \sin\theta \, \cos\theta \, d\theta \\
+                            &= 4\pi
+    \end{align*}
+    \item Flussintegral:
+    \begin{align*}
+        \int_S V \cdot n\sigma &= \int_{p^{-1}(S)} V(p) \cdot (p_\phi \times p_\theta) \, d\mu \\
+                            &\hspace{-10pt}= \int_0^{2\pi} \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \begin{pmatrix}
+                                2\sin\phi\cos\theta \\ -2 \cos\phi\cos\theta \\ 1
+                             \end{pmatrix} \cdot 2 \cos\theta \begin{pmatrix}
+                                2\cos\phi\cos\theta \\ 2\sin\phi\cos\theta \\ 2\sin\theta
+                             \end{pmatrix} \, d\theta \, d\phi \\
+                            &\hspace{-10pt}= 2\pi \cdot \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} 4\cos\theta \sin\theta \, d\theta \\
+                            &\hspace{-10pt}= 2\pi \cdot 1 = 2\pi
+    \end{align*}
+    \item Kontrolle Fluss (Gauss): Schliesse $S$ mit der Kreisscheibe
+    $D = \{x^2 + y^2 \le 2, \, z = \sqrt{2}\}$ zum Volumen $W$ (auf $D$: $n = -e_3$).
+    \begin{align*}
+        0 = \int_W \underbrace{\operatorname{div} V}_{=0} \, d\mu &= \int_S V \cdot n \, d\sigma + \int_D V \cdot (-e_3) \, d\sigma \\
+        \implies \int_S V \cdot n \, d\sigma &= \int_D \underbrace{V \cdot e_3}_{=1} \, d\sigma = \mu(D) = \pi(\sqrt{2})^2 = 2\pi \; \checkmark
+    \end{align*}
+\end{enumerate}
+\end{minipage}
+

@@ -34,6 +34,13 @@ Umkehrungen \textbf{falsch}:
     \item alle $\partial_i f$ ex. $\not\Rightarrow$ stetig: $\frac{xy}{x^2+y^2}$, $f(0,0) = 0$
 \end{itemize}
 
+\Satz $f$ diff.bar, $\nabla f(x_0) \ne 0$:
+\begin{itemize}
+    \item $\nabla f(x_0) \perp$ Niveaumenge $\{f = f(x_0)\}$
+    \item $\max_{||v|| = 1} \partial_v f(x_0) = ||\nabla f(x_0)||$ für $v = \frac{\nabla f(x_0)}{||\nabla f(x_0)||}$ (steilster Anstieg)
+    \item \key{Tangentialebene} an Graph: $z = f(x_0) + \nabla f(x_0) \cdot (x - x_0)$, an $\{F = 0\}$: $\nabla F(p) \cdot (x - p) = 0$
+\end{itemize}
+
 \Satz \key{Satz von Schwarz}: $U \subseteq \Rn$ offen, $f \in C^2(U, \Rm)$. $\partial_i\partial_j f = \partial_j\partial_i f$ $\forall i,j$
 
 \Kor $U \subseteq \Rn$ offen, $f \in C^k(U, \Rm)$. Für $i_1, \ldots, i_k \in \{1,\ldots,n\}$ und Permutation $\sigma: \{1,\ldots,k\} \to \{1,\ldots,k\}$:
@@ -72,6 +79,8 @@ $x_0 + th \in U$ für alle $t \in [0,1]$.
 $$f(x_0 + h) = \sum_{\alpha \in \NN_0^n, |\alpha| \le k} \partial^\alpha f(x_0) \frac{h^\alpha}{\alpha!} + R_{k+1}f(x_0, h)$$
 wobei der \key{Restterm} wie folgt gegeben ist
 $$R_{k+1}f(x_0, h) := \int_{0}^{1}(k+1)(1-t)^k \sum_{\alpha \in \NN_0^n, |\alpha| = k+1} \frac{\partial^\alpha f(x_0 + th)}{\alpha!}h^\alpha dt$$
+
+\Kor$\star$ $f \in C^2$: $f(x_0 + h) = f(x_0) + \nabla f(x_0) \cdot h + \frac{1}{2} h^\top Hf(x_0) \, h + o(||h||^2)$
 
 \subsection{Kritische Punkte}
 
@@ -119,6 +128,13 @@ Spur davon ist \key{Laplace-Operator}: $\Delta f(x) := \text{tr} Hf(x) = \sum_{i
     \item degeneriert, falls $det H = 0$
 \end{itemize}
 
+\Satz $\star$ \key{Sylvester}: $M$ symmetrisch, $D_k := \det$ der oberen linken $k \times k$-Untermatrix
+\begin{itemize}
+    \item positiv definit $\iff D_k > 0 \ \forall k$
+    \item negativ definit $\iff (-1)^k D_k > 0 \ \forall k$
+    \item $\det M \ne 0$ und keines davon $\implies$ indefinit
+\end{itemize}
+
 \Def \key{Globales Maximum}/\key{Minimum} (\key{optimaler Wert}) ist der überhaupt grösste/kleinste Wert, der Angenommen wird.
 
 \Satz Um Optimale Werte zu finden:
@@ -130,6 +146,9 @@ Spur davon ist \key{Laplace-Operator}: $\Delta f(x) := \text{tr} Hf(x) = \sum_{i
 \Satz \key{Lagrange-Multiplikatoren}: $U \subseteq \Rn$ offen, $f, g_1, \ldots, g_k \in C^1(U)$,
 $M := \{x \in U \, | \, g_1(x) = \cdots = g_k(x) = 0\} \ne \varnothing$, $f \vert_M$ hat in $x_0$ lok. Extremum, $\nabla g_i$ lin. unabhängig.
 Dann $\nabla f(x_0)$ Linearkombination von $\nabla g_1(x_0), \ldots, \nabla g_k(x_0)$.
+
+\Satz $\star$ \key{Vorgehen}: $\nabla f = \sum_i \lambda_i \nabla g_i$, $g_i = 0$ lösen ($n + k$ Gl.).
+Zusätzlich Punkte mit $\nabla g_i$ lin. abhängig prüfen. $M$ kompakt $\implies$ Funktionswerte vergleichen gibt globales Max/Min
 
 \Def $S \subseteq \Rn$ ist \key{$k$-dimensionale Untermannigfaltigkeit der Klasse $C^m$}, $m \ge 1$, falls für alle $x_0 \in S$ eine Umgebung (Ball)
 $W$ und Diffeomorphismus $\psi \in C^m(W, \Rn)$ von $W$ auf $V := \psi(W) \subseteq \Rn$ ex. mit
