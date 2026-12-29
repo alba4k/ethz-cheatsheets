@@ -344,3 +344,62 @@ $\gamma(t) = \begin{pmatrix}
     \end{aligned}$
 \end{enumerate}
 \end{minipage}
+
+\begin{minipage}{\linewidth}
+\begin{minipage}[c]{0.72\linewidth}
+\Bsp \key{Gauss}: Fluss von $V = (x, y, z^2)^\top$ nach aussen durch Rand vom Zylinder $Z = \{x^2 + y^2 \le 1,\ 0 \le z \le 2\}$:
+\begin{enumerate}
+    \item $div(V) = 1 + 1 + 2z = 2 + 2z$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[c]{0.27\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=1, font=\small, >=stealth]
+      \fill[red!15] (-0.5,0) arc (180:360:0.5 and 0.15) -- (0.5,1) arc (0:180:0.5 and 0.15) -- cycle;
+      \fill[red!25] (0,1) ellipse (0.5 and 0.15);
+      \draw[red, thick] (0,1) ellipse (0.5 and 0.15);
+      \draw[red, thick] (-0.5,0) arc (180:360:0.5 and 0.15);
+      \draw[red, dashed] (0.5,0) arc (0:180:0.5 and 0.15);
+      \draw[red, thick] (-0.5,0) -- (-0.5,1) (0.5,0) -- (0.5,1);
+      \draw[->] (0,1) -- (0,1.45) node[right, inner sep=1pt] {$n$};
+      \draw[->] (0.5,0.5) -- (0.9,0.5) node[above, inner sep=1pt] {$n$};
+      \draw[->] (0,-0.15) -- (0,-0.5);
+      \node at (-0.1,0.5) {$Z$};
+      \node[left, inner sep=1pt] at (-0.5,0.5) {$2$};
+    \end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[start=2]
+    \item $\displaystyle\int_{\partial Z} V \cdot n \, d\sigma = \int_Z (2 + 2z) \, d\mu = \underbrace{\pi}_{\text{Kreis}} \int_0^2 (2 + 2z) \, dz = \pi(4 + 4) = 8\pi$
+\end{enumerate}
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+\begin{minipage}[c]{0.72\linewidth}
+\Bsp \key{Stokes} (Fläche wechseln): $V = (-y, x, xyz)^\top$, $S$ obere Halbkugel $x^2+y^2+z^2 = 1$, $z \ge 0$, $n$ nach aussen.
+Gesucht: $\int_S rot(V) \cdot n \, d\sigma$
+\begin{enumerate}
+    \item $\partial S$: Einheitskreis in $z = 0$, von oben \textbf{gegen} Uhrzeigersinn. Gleicher Rand wie Scheibe $D$ mit $n = e_3$
+    \item $rot(V) = (xz, -yz, 2)^\top$, auf $D$: $rot(V) \cdot e_3 = 2$
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[c]{0.27\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=1, font=\small, >=stealth]
+      \fill[red!15] (-0.6,0) arc (180:0:0.6) arc (0:-180:0.6 and 0.18);
+      \fill[blue!15] (0,0) ellipse (0.6 and 0.18);
+      \draw[red, thick] (-0.6,0) arc (180:0:0.6);
+      \draw[dashed] (0.6,0) arc (0:180:0.6 and 0.18);
+      \draw[thick] (-0.6,0) arc (180:360:0.6 and 0.18);
+      \draw[->, thick] (-0.08,-0.18) -- (0.12,-0.18);
+      \draw[->] (0.42,0.42) -- (0.7,0.7) node[right, inner sep=1pt] {$n$};
+      \draw[->, blue] (-0.25,0) -- (-0.25,0.35) node[left, inner sep=1pt] {$e_3$};
+      \node[red] at (0.05,0.38) {$S$};
+      \node[blue] at (0.2,0.02) {\scriptsize $D$};
+      \node[below, inner sep=2pt] at (0.45,-0.15) {\scriptsize $\partial S$};
+    \end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[start=3]
+    \item $\displaystyle\int_S rot(V) \cdot n \, d\sigma = \int_{\partial S} V \cdot ds = \int_D rot(V) \cdot e_3 \, d\sigma = 2\mu(D) = 2\pi$
+    \item Kontrolle: $\gamma(t) = (\cos t, \sin t, 0)$: $V(\gamma) \cdot \dot\gamma = \sin^2 t + \cos^2 t = 1 \implies 2\pi$ \checkmark
+\end{enumerate}
+\end{minipage}
