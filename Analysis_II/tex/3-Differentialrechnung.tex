@@ -81,7 +81,7 @@ $$f(x_0 + h) = \sum_{\alpha \in \NN_0^n, |\alpha| \le k} \partial^\alpha f(x_0) 
 wobei der \key{Restterm} wie folgt gegeben ist
 $$R_{k+1}f(x_0, h) := \int_{0}^{1}(k+1)(1-t)^k \sum_{\alpha \in \NN_0^n, |\alpha| = k+1} \frac{\partial^\alpha f(x_0 + th)}{\alpha!}h^\alpha dt$$
 
-\Kor$\star$ $f \in C^2$: $f(x_0 + h) = f(x_0) + \nabla f(x_0) \cdot h + \frac{1}{2} h^\top Hf(x_0) \, h + o(||h||^2)$
+\Kor$\star$ $f \in C^2$, in $x,p\in \RR^3$: $T_{2,p}f(x) = f(p) + \nabla f(p) \cdot (x-p) + \frac{1}{2} (x-p)^\top Hf(p) \, (x-p)$
 
 \subsection{Kritische Punkte}
 

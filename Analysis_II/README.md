@@ -1,7 +1,7 @@
-# Analysis I, FS26
+# Analysis II, HS26
 
 Contains some formatting from https://gitlab.ethz.ch/tfrueh/2024-s2-linear-algebra.
 
-[Lecture Notes](htts://moodle-app2.let.ethz.ch/pluginfile.php/2527807/mod_resource/content/5/main_file.pdf)
+[Lecture Notes](https://moodle-app2.let.ethz.ch/mod/resource/view.php?id=1472921)
 
-[Course Website](https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?semkez=2026S&ansicht=LEHRVERANSTALTUNGEN&lerneinheitId=199280&lang=de)
+[Course Website](https://www.vvz.ethz.ch/Vorlesungsverzeichnis/lerneinheit.view?semkez=2026W&ansicht=LEHRVERANSTALTUNGEN&lerneinheitId=203292)

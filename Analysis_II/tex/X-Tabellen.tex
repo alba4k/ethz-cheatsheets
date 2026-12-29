@@ -133,7 +133,7 @@
 % ---------------- ANALYSIS II ----------------
 
 \begin{minipage}{\linewidth}
-\Tab \key{Koordinatentransformationen}: Polar, Zylinder, Kugel \\
+\Tab \key{Koordinatentransformationen}: Polar, Ellipse, Zylinder, Kugel \\
 $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ ``vertikal''
 
 \begingroup
@@ -148,6 +148,14 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\p
         \cos\phi & -r\sin\phi \\
         \sin\phi &  r\cos\phi
     \end{bmatrix}$ & $r$ \\[3ex]
+    \hline \\[-1ex]
+    $\begin{pmatrix}
+        Ar\cos\phi \\
+        Br\sin\phi
+    \end{pmatrix}$ & $\begin{bmatrix}
+        A\cos\phi & -Ar\sin\phi \\
+        B\sin\phi &  Br\cos\phi
+    \end{bmatrix}$ & $ABr$ \\[3ex]
     \hline \\[-1ex]
     $\begin{pmatrix}
         r\cos\phi \\
@@ -185,4 +193,3 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\p
 \end{tabular}
 \endgroup
 \end{minipage}
-

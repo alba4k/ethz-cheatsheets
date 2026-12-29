@@ -1,9 +1,12 @@
 \section{Beispiele \texorpdfstring{$\star$}{*}}
 
+\subsection{Differentialrechnung}
+
 \begin{minipage}{\linewidth}
 \Bsp \key{Taylorapproximation} Ordnung 2 von $f(x, y) = e^x \cos y + x^2 y$ im Ursprung
 \begin{enumerate}
     \item $f(0,0) = 1$
+    \vspace{-4pt}
     \item $\nabla f(x,y) = \begin{pmatrix}
         e^x \cos y + 2xy \\
         -e^x \sin y + x^2
@@ -19,20 +22,54 @@
         0 & -1
     \end{bmatrix}$
     \item Es gibt zwei möglichkeiten:
+    \vspace{-10pt}
     \begin{align*}
         T_2f(x,y) &= f(0,0) + \nabla f(0,0) \cdot \begin{pmatrix}x\\ y\end{pmatrix} + \frac{1}{2}\begin{pmatrix}x \\y\end{pmatrix}^\top Hf(0,0) \\
                   &= 1 + \begin{pmatrix}1\\0\end{pmatrix} \cdot \begin{pmatrix}x\\y\end{pmatrix} + \frac{1}{2} \begin{pmatrix}x\\y\end{pmatrix}^\top\begin{bmatrix}
                     1 & 0 \\ 0 & -1
                     \end{bmatrix} \begin{pmatrix}x\\y\end{pmatrix} \\
                   &= 1 + x + \frac{1}{2}\begin{pmatrix}x\\y\end{pmatrix}^\top \begin{pmatrix}x\\-y\end{pmatrix} \\
-                  &= 1 + x + \frac{1}{2}x^2 - \frac{1}{2}y^2 \\
+                  &= 1 + x + \frac{1}{2}x^2 - \frac{1}{2}y^2 \\[-1ex]
                   &= f(0,0) \\
                   &\hspace{5pt} + \partial_xf(0,0)x + \partial_yf(0,0)y \\
-                  &\hspace{5pt} + \frac{1}{2}\partial_{xx}f(0,0)x^2 + \partial_{xy}f(0,0)xy + \frac{1}{2}\partial{yy}f(0,0)y^2 \\
+                  &\hspace{5pt} + \frac{1}{2}\partial_{xx}f(0,0)x^2 + \partial_{xy}f(0,0)xy + \frac{1}{2}\partial{yy}f(0,0)y^2 \\[-1ex]
                   &= \sum_{\alpha \in \NN^2_0, |\alpha| \le 2} \partial^\alpha f(0, 0) \frac{x^{\alpha_1} y^{\alpha_2}}{\alpha!}
     \end{align*}
 \end{enumerate}
 \end{minipage}
+
+\begin{minipage}{\linewidth}
+\Bsp \key{Lagrange-Multiplikatoren}: $f(x,y,z) = 4x + 3y + z$, $M = \{(x,y,z) \,|\, x-y+z=1 \,\land\, x^2 + y^2 = 25\}$.
+Finde glob. Max. und Min. von $f$ auf $M$:
+\begin{enumerate}
+    \item $g_1(x,y,z) = x - y + z - 1$, $g_2(x,y,z) = x^2 + y^2 - 25$.
+    \item $M$ beschr. ($||(x,y,z)|| \le 5$) und abgeschl. $\implies \, \exists$ Max. und Min.
+    \item $\nabla f(x,y,z) = \begin{pmatrix}
+          4 \\ 3 \\ 1
+      \end{pmatrix}$, $\nabla g_1 (x,y,z) = \begin{pmatrix}
+          1 \\ -1 \\ 1
+      \end{pmatrix}$, $\nabla g_2 (x,y,z) = \begin{pmatrix}
+          2x \\ 2y \\ 0
+      \end{pmatrix}$
+    \item $\lambda_1 \nabla g_1 + \lambda_2 \nabla g_2 = 0 \implies$ Gradienten sind nur lin. abh. wenn $x = y = 0$. Aber $g_2(0,0,z) = -25 \ne 0$, also sind das keine Kandidate.
+    \item $\lambda_1 \nabla g_1 + \lambda_2 \nabla g_2 = \nabla f$, zusammen mit $g_1 = g_2 = 0$, gibt:
+      $$\begin{cases}
+        \lambda_1 + 2\lambda_2x = 4 \\
+        -\lambda_1 + 2\lambda_2y = 3 \\
+        \lambda_1 = 1 \\
+        x - y + z - 1 = 0 \\
+        x^2 + y^2 - 25 = 0
+      \end{cases}$$
+      Was Lösungen $x_1 = \begin{pmatrix}
+        3 \\ 4 \\ 2
+      \end{pmatrix}$ und $x_2 = \begin{pmatrix}
+        -3 \\ -4 \\ 0
+      \end{pmatrix}$. Es gibt nur zwei Kandidaten, d.h. sie müssen glob. Max und Min. sein
+    \item $f(3, 4, 2) = 26$ glob. Max, $g(-3, -4, 0) = -24$ glob. Min
+\end{enumerate}
+\end{minipage}
+
+\subsection{Integralrechnung}
 
 \begin{minipage}{\linewidth}
 \Bsp \key{Koordinatentransformation}: Sei $K = \{(x, y, z) \, | \, x^2 + y^2 + z^2 \le 4 \, \land \, z \ge \sqrt{x^2 + y^2}\}$
@@ -75,6 +112,8 @@
 \end{enumerate}
 \end{minipage}
 
+\subsection{Vektorfelder}
+
 \begin{minipage}{\linewidth}
 \Bsp \key{Oberflächenintegral}, \key{Flussintegral}: Seien $S = \{(x, y, z) \, | \, x^2 + y^2 + z^2 = 4 \, \land \, z \ge \sqrt{x^2 + y^2}\}$
 (Oberfläche der Kugel $r = 2$ im Kegel $z = \sqrt{x^2 + y^2}$), $V(x, y, z) = (y, -x, 1)$. Lösung von $\displaystyle\int_S z \, d\sigma$ und $\displaystyle\int_S V \cdot n \, d\sigma$ ($n$ nach aussen):
@@ -84,6 +123,7 @@
         \sin\phi\cos\theta \\
         \sin\theta
     \end{pmatrix}$
+    \vspace{-8pt}
     \item Grenzen:
     \begin{itemize}
         \item $\phi \in [0, 2\pi)$
@@ -91,11 +131,12 @@
     \end{itemize}
     \item Oberflächenintegral:
     \begin{align*}
-        \int_S z \, d\sigma &= \int_{p^{-1}(S)} 2\sin\theta \cdot ||p_\phi \times p_\theta || \, d\mu \\
-                            &= \int_0^{2\pi} \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} 2\sin\theta \cdot 4\cos\theta \, d\theta \, d\phi \\
-                            &= 8 \cdot 2\pi \cdot \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \sin\theta \, \cos\theta \, d\theta \\
+        \int_S z \, d\sigma &= \int_{p^{-1}(S)} 2\sin\theta \cdot ||p_\phi \times p_\theta || \, d\mu \\[-2pt]
+                            &= \int_0^{2\pi} \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} 2\sin\theta \cdot 4\cos\theta \, d\theta \, d\phi \\[-4pt]
+                            &= 8 \cdot 2\pi \cdot \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \sin\theta \, \cos\theta \, d\theta \\[-3ex]
                             &= 4\pi
     \end{align*}
+    \vspace{-15pt}
     \item Flussintegral:
     \begin{align*}
         \int_S V \cdot n\sigma &= \int_{p^{-1}(S)} V(p) \cdot (p_\phi \times p_\theta) \, d\mu \\
@@ -151,6 +192,7 @@
             \item $f(0,0,0) = 0 \implies C = 0$
             \item $f(x) = x^2y + xz^3 + y^3z + \sin z$
         \end{enumerate}
+    \vspace{-5pt}
     \item Berechne $\displaystyle \int_C V \cdot ds$ für Kurve $C$ mit Start-/Endpunkte $\begin{pmatrix}
         1 \\
         0 \\
@@ -160,6 +202,7 @@
         1 \\
         \pi
     \end{pmatrix}$:
+    \vspace{-5pt}
     \begin{enumerate}
         \item Finde $f(1, 0, 0) = 0$
         \item Finde $f(2, 1, \pi) = 4 + 2\pi^3 + \pi$
@@ -169,13 +212,44 @@
 \end{minipage}
 
 \begin{minipage}{\linewidth}
-\Bsp \key{Inhalt Parametrisierte Kurve} / \key{Satz von Green}: $\gamma: \left[-\frac{\pi}{2}, \frac{3\pi}{2}\right] \to \RR^2$,
+\Bsp \key{Green}: $\Omega$ Dreieck: $(0,0)$, $(1,0)$, $(1,2)$. Löse $\displaystyle\int_{\partial\Omega} \begin{pmatrix}
+    y^2 \\ 3xy
+\end{pmatrix} \cdot ds$:
+
+\smallskip
+\begin{minipage}[c]{0.27\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=1, font=\small, >=stealth]
+      \fill[red!15] (0,0) -- (1,0) -- (1,2) -- cycle;
+      \draw[->] (-0.3,0) -- (1.6,0) node[above, inner sep=2pt] {$x$};
+      \draw[->] (0,-0.3) -- (0,2.4) node[right, inner sep=1pt] {$y$};
+      \draw[red, thick] (0,0) -- (1,0) -- (1,2) -- cycle;
+      \node at (0.7,0.55) {$\Omega$};
+      \node[below, inner sep=3pt] at (1,0) {$1$};
+      \draw (0.05,2) -- (-0.05,2) node[left, inner sep=1pt] {$2$};
+      \node[left, inner sep=3pt] at (0.55,1.15) {$2x$};
+    \end{tikzpicture}
+\end{minipage}
+$\begin{aligned}
+    \int_{\partial\Omega} \begin{pmatrix}
+    y^2 \\ 3xy
+\end{pmatrix} \cdot ds &= \int_\Omega(\partial_x(3xy) - \partial_y(y^2)) \, d\mu \\
+                       &= \int_\Omega 3y - 2y \, d\mu \\
+                       &= \int_0^1\int_0^{2x} y \, dy \, dx \\
+                       &= \int_0^1 2x^2 \, dx \\
+                       &= \frac{2}{3}
+\end{aligned}$
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+\Bsp \key{Inhalt Parametrisierte Kurve} / \key{Green}: $\gamma: \left[-\frac{\pi}{2}, \frac{3\pi}{2}\right] \to \RR^2$,
 $\gamma(t) = \begin{pmatrix}
     1 + \sin t \\ \cos t (1 + \sin t)
 \end{pmatrix}$, $\Omega$ Inhalt der Parametrisierte Kurve.
+\vspace{10pt}
 \begin{enumerate}
     \item $\gamma$ im Uhrzeigersinn, also: $\mu(\Omega) = -\displaystyle\int_{\partial\Omega} y \, dx = \int_{\gamma} y \, dx$
-    \item $\gamma(t) = (x(t), y(t)) := \begin{pmatrix}1 + \sin t \\ \cos t (1 + \sin t)\end{pmatrix}$, $\frac{dx}{dt} = \cos t$
+    \item $\gamma(t) = (x(t), y(t)) = \begin{pmatrix}1 + \sin t \\ \cos t (1 + \sin t)\end{pmatrix}$, $\frac{dx}{dt} = \cos t$
     \item Man kann das Wegintegral durch diese Parametrisierung lösen:
 
     \smallskip
@@ -197,7 +271,6 @@ $\gamma(t) = \begin{pmatrix}
                     &= \int_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \cos^2 t (1 + \sin t) \, dt \\
                     &= \int_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \cos^2 t \, dt \\
                     &= \int_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \frac{1 + \cos(2t)}{2} \, dt \\
-                    &= \left[\frac{t}{2} + \frac{\sin(2t)}{4}\right]_{-\frac{\pi}{2}}^{\frac{3\pi}{2}} \\
                     &= \frac{3\pi}{4} + \frac{\pi}{4} = \pi
     \end{aligned}$
 \end{enumerate}
