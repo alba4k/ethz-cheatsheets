@@ -13,16 +13,16 @@ $L =: Df_x = df(x) = D_xf = Df(x)$. \\
 $f$ ist \key{differenzierbar in $U$}, falls $f$ in jedem Punkt von $U$ diff.bar ist.
 
 \Satz $L = Df_x$ lässt sich eindeutig durch die \key{Jacobi-Matrix} beschreiben:
-$$J := \begin{bmatrix}
+$J := \begin{bmatrix}
     \partial_1 f_1 & \cdots & \partial_n f_1 \\
     \vdots         & \ddots & \vdots         \\
     \partial_1 f_m & \cdots & \partial_n f_m
-\end{bmatrix}$$
+\end{bmatrix}$
 
 \Def Wir fassen für $f: U \subseteq \Rn \to \RR$ die partiellen Ableitungen im \key{Gradienten} zusammen:
-$$\nabla f(x) := \begin{pmatrix}
+$\nabla f(x) := \begin{pmatrix}
     \partial_1 f(x) \\ \vdots \\ \partial_n f(x)
-\end{pmatrix} = J^\top$$
+\end{pmatrix} = J^\top$
 
 \Def $U \subseteq \Rn$ offen, $f: U \to \Rm$, $k \ge 1$. Falls alle $\partial_i f$ auf $U$ existieren und in $C^{k-1}(U, \Rm)$,
 f \key{$k$-fach stetig diff.bar}: $f \in C^k(U, \Rm)$. $C^0(U, \Rm)$ sind stetige Funkt., $C^\infty(U, \Rm) = \cap_{k \ge 1} C^k(U, \Rm)$ sind \key{glatte Funkt.}
@@ -61,7 +61,7 @@ $$\frac{\partial(g \circ f)_j}{\partial x_i}(x) = \sum\limits_{l=1}^m \frac{\par
 
 \Kor $k, m, n \ge 1$, $U \subseteq \Rn, V \subseteq \Rm$ offen,
 $f \in C^1(U, \Rm)$, $g \in C^1(V)$, $f(U) \subseteq V$.
-$$\partial_i (g \circ f) = \sum\limits_{k=1}^m((\partial_kg) \circ f) \partial_i f_k$$
+$$\partial_i (g \circ f) = \sum\limits_{l=1}^m((\partial_lg) \circ f) \partial_i f_l$$
 
 \Satz \key{Mittelwertsatz}: $U \subseteq \Rn$ offen, $f: U \to \RR \in C^1(U)$, $x \in U$, $h \in \Rn$, $x + th \in U \, \forall t \in [0,1]$.
 $\tau \in (0, 1)$ existiert mit $\chi = x + \tau h$ dass folgendes erfüllt: $f(x+h) - f(x) = Df_\chi(h) = \partial_h f(\chi)$
@@ -174,6 +174,8 @@ wobei
 $$J_xf(x,y) := (\partial_{x_i}f_j(x, y))_{1 \le j \le n-d, 1 \le i \le d}$$
 Schliesslich ist $g \in C^k(B_r(x_0), \RR^{n-d})$, falls $f \in C^k(U, \RR^{n-d})$
 \end{samepage}
+
+\Kor $U \subseteq \RR^2$ offen, $f \in C^1(U)$, $f(x_0, y_0) = 0$, $f_y(x_0, y_0) \ne 0 \implies$ lokal $y = y(x)$ mit $y'(x) = -\frac{f_x(x, y(x))}{f_y(x, y(x))}$
 
 \Satz \key{Umkehrfunktion}: $f \in C^1(\Rn, \Rn)$, $Df_{x_0}$ invertierbar.
 Dann für kleine offene Umgebung $U$ von $x_0$:

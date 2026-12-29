@@ -1,3 +1,75 @@
-\section{Beweise \texorpdfstring{$\star$}{*}}
+\section{Beweisideen \texorpdfstring{$\star$}{*}}
 
-% TODO
+\subsection{Differentialrechnung}
+
+\Bew \key{Diff.bar $\implies$ stetig}: $f(x+h) - f(x) = Df_x(h) + o(||h||)$, und $||Df_x(h)|| \le ||Df_x|| \cdot ||h||$.
+Beide Terme $\to 0$ für $h \to 0$.
+
+\Bew \key{Max./Min. auf Kompaktum}: $S := \sup_K f$, wähle $x_n \in K$ mit $f(x_n) \to S$.
+$K$ kompakt $\implies$ Teilfolge $x_{n_j} \to \overline{x} \in K$. Stetigkeit: $f(\overline{x}) = \lim f(x_{n_j}) = S$, also $S < \infty$ und wird angenommen.
+
+\Bew \key{Mittelwertsatz}: Auf Gerade einschränken: $g(t) := f(x + th)$, $t \in [0,1]$.
+1D-MWS gibt $\tau$ mit $g(1) - g(0) = g'(\tau)$, Kettenregel: $g'(\tau) = Df_{x+\tau h}(h)$.
+
+\Bew \key{Satz von Taylor}: Wieder $g(t) := f(x_0 + th)$ und 1D-Taylor mit Integralrest um $t = 0$, ausgewertet bei $t = 1$.
+Mit Kettenregel: $g^{(j)}(t) = \sum_{|\alpha| = j} \frac{j!}{\alpha!} \partial^\alpha f(x_0 + th) h^\alpha$ (Multinomialsatz).
+
+\Bew \key{Satz von Schwarz}: Betrachte $\Delta(s,t) := f(x + se_i + te_j) - f(x + se_i) - f(x + te_j) + f(x)$.
+Zweimal MWS (erst in $s$, dann in $t$ bzw. umgekehrt) gibt $\Delta = st\,\partial_j\partial_i f(\xi) = st\,\partial_i\partial_j f(\eta)$ an Zwischenstellen $\xi, \eta$.
+Durch $st$ teilen, $s, t \to 0$, Stetigkeit der 2. Ableitungen.
+
+\Bew \key{Kritischer Punkt notwendig}: $g_i(t) := f(x_0 + te_i)$ hat lok. Extremum in $t = 0$, also (1D) $g_i'(0) = \partial_i f(x_0) = 0$.
+
+\Bew \key{Hesse-Kriterium}: Taylor: $f(x_0 + h) = f(x_0) + \frac{1}{2}h^\top Hf(x_0) h + o(||h||^2)$, da $\nabla f(x_0) = 0$.
+Pos. definit $\implies h^\top H h \ge \lambda_{\min}||h||^2$ mit $\lambda_{\min} > 0$, dominiert $o(||h||^2)$ $\implies$ Minimum.
+Indefinit: entlang EV zu pos./neg. EW wächst bzw. fällt $f$ $\implies$ Sattel. Degeneriert: Restterm entscheidet.
+
+\Bew \key{Lagrange-Multiplikatoren}: Für jede Kurve $\gamma$ in $M$ mit $\gamma(0) = x_0$ hat $f \circ \gamma$ Extremum in $0$:
+$\nabla f(x_0) \cdot \dot\gamma(0) = 0$. Also $\nabla f(x_0) \perp T_{x_0}M = \ker Dg_{x_0} = \text{span}(\nabla g_1, \ldots, \nabla g_k)^\perp$,
+d.h. $\nabla f(x_0) \in \text{span}(\nabla g_1(x_0), \ldots, \nabla g_k(x_0))$.
+
+\Bew \key{$T_{x_0}S = \ker Dg_{x_0}$}: $g(\gamma(t)) = b$ ableiten: $Dg_{x_0}\dot\gamma(0) = 0$, also $T_{x_0}S \subseteq \ker Dg_{x_0}$.
+Beide haben Dimension $n - k$ (Rang $k$; implizite Funktion gibt $(n-k)$-dim. Parametrisierung) $\implies$ Gleichheit.
+
+\Bew \key{Umkehrsatz}: O.B.d.A. $Df_{x_0} = I$. $f(x) = y$ lösen $\iff$ Fixpunkt von $\Phi_y(x) := x - (f(x) - y)$.
+$D\Phi_y = I - Df$ ist nahe $x_0$ klein ($f \in C^1$) $\implies$ $\Phi_y$ Kontraktion $\implies$ eindeutiger Fixpunkt (Banach).
+Ableitung von $f^{-1}$: Kettenregel auf $f \circ f^{-1} = \text{id}$.
+
+\Bew \key{Implizite Funktion}: Umkehrsatz auf $F(x,y) := (x, f(x,y))$ anwenden:
+$DF = \begin{bmatrix} I & 0 \\ J_xf & J_yf \end{bmatrix}$ invertierbar $\iff J_yf$ invertierbar. Dann $g(x) :=$ $y$-Komponente von $F^{-1}(x, 0)$.
+Formel für $Jg$: $f(x, g(x)) = 0$ mit Kettenregel ableiten: $J_xf + J_yf \cdot Jg = 0$.
+
+\subsection{Integralrechnung}
+
+\Bew \key{Fubini}: Für Treppenfunkt. direkt: $\mu(Q_1' \times Q_2') = \mu(Q_1')\mu(Q_2')$, also Summen vertauschbar.
+Allgemein: $s \le f \le t$ mit Treppenfunkt. $s, t$; Integrieren über $y$ erhält Ungleichungen, also liegen unteres/oberes Integral von $F$
+zwischen $\int s$ und $\int t$, die beliebig nahe an $\int f$ sind.
+
+\Bew \key{Transformationsformel}: Lineares $\varphi = A$ bildet Quader $Q$ auf Parallelepiped mit Volumen $|\det A|\mu(Q)$ ab.
+Allgemein: fein zerlegen, auf jedem $Q_k$ ist $\varphi \approx \varphi(x_k) + D\varphi_{x_k}(\cdot - x_k)$ linear,
+also $\mu(\varphi(Q_k)) \approx |\det D\varphi(x_k)| \mu(Q_k)$. Riemann-Summe $\sum_k f(\varphi(x_k)) |\det D\varphi(x_k)| \mu(Q_k)$ konvergiert gegen beide Seiten.
+
+\subsection{Vektoranalysis}
+
+\Bew \key{Konservativ $\iff$ Potential}: ($\Leftarrow$) $\int_\gamma \nabla f \cdot ds = \int_a^b \frac{d}{dt} f(\gamma(t))\,dt = f(\gamma(b)) - f(\gamma(a)) = 0$ für geschlossenes $\gamma$ (Hauptsatz).
+($\Rightarrow$) Fixiere $x_0$, setze $f(x) := \int_{x_0}^{x} V \cdot ds$ entlang bel. Weg: wohldefiniert, da Differenz zweier Wege geschlossen ist.
+$\partial_i f(x) = \lim\limits_{h \to 0} \frac{1}{h}\int_x^{x + he_i} V \cdot ds = V_i(x)$.
+
+\Bew \key{Integrabilitätsbedingung}: $V = \nabla f \implies \partial_i V_j = \partial_i\partial_j f = \partial_j\partial_i f = \partial_j V_i$ (Schwarz).
+Umkehrung braucht einfach zusammenhängend: geschl. Weg zusammenziehen, Integral ändert sich dabei nicht (Green/Stokes auf überstrichene Fläche, $rot V = 0$).
+Gegenbsp.: Wirbelfeld auf $\RR^2 \setminus \{0\}$.
+
+\Bew \key{Satz von Green}: Für Rechteck $[a,b] \times [c,d]$ und $V = (0, V_2)$: Fubini und Hauptsatz geben
+$\int_c^d\int_a^b \partial_x V_2 \,dx\,dy = \int_c^d V_2(b,y) - V_2(a,y)\,dy$, genau das Wegintegral über die rechte (aufwärts) und linke (abwärts) Kante;
+horizontale Kanten tragen nichts bei ($dy = 0$). Analog für $(V_1, 0)$ mit Vorzeichen $-$. Allgemeine $\Omega$: in Normalbereiche/Rechtecke zerlegen,
+Integrale über innere Kanten heben sich auf (entgegengesetzt orientiert).
+
+\Bew \key{Satz von Gauss}: Wie Green in $\RR^3$: für $V = (0,0,V_3)$ auf Normalbereich in $z$ gibt Fubini und Hauptsatz
+$\int_\Omega \partial_z V_3 \, d\mu = \int\int V_3(\text{oben}) - V_3(\text{unten})\,dx\,dy$, also Fluss durch Deckel und Boden; Seitenflächen haben $n_z = 0$.
+Analog für $V_1, V_2$, dann summieren.
+
+\Bew \key{Partielle Integration}: Gauss auf $fV$ mit Produktregel $div(fV) = \nabla f \cdot V + f\,div(V)$.
+
+\Bew \key{Satz von Stokes}: Idee: $S$ in kleine, fast ebene Stücke zerlegen, auf jedem gilt Green (mit $rot V \cdot n$ als ``ebene Rotation'');
+innere Randkurven heben sich auf, übrig bleibt $\partial S$.
+Formal: mit Parametrisierung $p: G \to S$ zeigt man $rot V(p) \cdot (p_s \times p_t) = \partial_s(V(p) \cdot p_t) - \partial_t(V(p) \cdot p_s)$, dann Green auf $G$.

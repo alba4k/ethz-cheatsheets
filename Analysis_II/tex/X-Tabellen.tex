@@ -133,8 +133,8 @@
 % ---------------- ANALYSIS II ----------------
 
 \begin{minipage}{\linewidth}
-\Tab \key{Koordinatentransformationen}: Polar, Ellipse, Zylinder, Kugel \\
-$r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ ``vertikal''
+\Tab \key{Koordinatentransform.}: Polar, Ellipse, Zylinder, Kugel;
+$r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $Oxy$, $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$ ab $Oxy$, $\vartheta \in [0, \pi]$ ab $Oz$
 
 \begingroup
 \setlength{\tabcolsep}{2pt}
@@ -174,7 +174,16 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\p
         \cos\phi\cos\theta & -r\sin\phi\cos\theta & -r\cos\phi\sin\theta \\
         \sin\phi\cos\theta &  r\cos\phi\cos\theta & -r\sin\phi\sin\theta \\
         \sin\theta           & 0                       & r\cos\theta
-    \end{bmatrix}$ & $r^2\cos\theta$
+    \end{bmatrix}$ & $r^2\cos\theta$ \\[3ex]
+    \hline \\[-2ex]
+    $\begin{pmatrix}r\cos\phi\sin\vartheta \\
+        r\sin\phi\sin\vartheta \\
+        r\cos\vartheta
+    \end{pmatrix}$ & $\begin{bmatrix}
+        \cos\phi\sin\vartheta & -r\sin\phi\sin\vartheta & r\cos\phi\cos\vartheta \\
+        \sin\phi\sin\vartheta &  r\cos\phi\sin\vartheta & r\sin\phi\cos\vartheta \\
+        \cos\vartheta         & 0                        & -r\sin\vartheta
+    \end{bmatrix}$ & $r^2\sin\vartheta$
 \end{tabular}
 \endgroup
 \end{minipage}

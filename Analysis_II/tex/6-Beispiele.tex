@@ -1,6 +1,36 @@
 \section{Beispiele \texorpdfstring{$\star$}{*}}
 
+\subsection{Grenzwerte}
+
+\begin{minipage}{\linewidth}
+\Bsp \key{Nichtexistenz} (Wegtest): $f(x,y) = \frac{x^2 y}{x^4 + y^2}$, $(x,y) \to (0,0)$
+\begin{enumerate}
+    \item Geraden $y = kx$: $f(x, kx) = \frac{kx^3}{x^4 + k^2x^2} = \frac{kx}{x^2 + k^2} \to 0$
+    \item Parabel $y = x^2$: $f(x, x^2) = \frac{x^4}{2x^4} = \frac{1}{2} \ne 0$
+    \item Verschiedene Werte $\implies$ Grenzwert ex. nicht (Geraden allein reichen nicht!)
+\end{enumerate}
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+\Bsp \key{Existenz} (Polarkoord.): $f(x,y) = \frac{x^2 y}{x^2 + y^2}$, $(x,y) \to (0,0)$
+\begin{enumerate}
+    \item $x = r\cos\phi$, $y = r\sin\phi$: $f = \frac{r^3\cos^2\phi\sin\phi}{r^2} = r\cos^2\phi\sin\phi$
+    \item $|f - 0| \le r \to 0$, Schranke unabh. von $\phi$ $\implies \lim\limits_{(x,y)\to(0,0)} f = 0$
+    \item Mit $f(0,0) := 0$ ist $f$ stetig in $(0,0)$
+\end{enumerate}
+\end{minipage}
+
 \subsection{Differentialrechnung}
+
+\begin{minipage}{\linewidth}
+\Bsp \key{Differenzierbarkeit}: $f(x,y) = \frac{x^2 y}{x^2 + y^2}$, $f(0,0) = 0$, in $(0,0)$
+\begin{enumerate}
+    \item $f(x, 0) = 0$, $f(0, y) = 0 \implies \nabla f(0,0) = (0, 0)^\top$
+    \item Kandidat $L(h) = \nabla f(0,0)^\top h = 0$. Mit $h = r(\cos\phi, \sin\phi)$:
+    $$\frac{|f(h) - f(0,0) - L(h)|}{||h||} = \frac{|r\cos^2\phi\sin\phi|}{r} = |\cos^2\phi\sin\phi| \not\to 0$$
+    \item $\implies$ nicht diff.bar in $(0,0)$, obwohl stetig und $\partial_x f, \partial_y f$ ex.
+\end{enumerate}
+\end{minipage}
 
 \begin{minipage}{\linewidth}
 \Bsp \key{Taylorapproximation} Ordnung 2 von $f(x, y) = e^x \cos y + x^2 y$ im Ursprung
@@ -86,6 +116,29 @@ Finde glob. Max. und Min. von $f$ auf $M$:
 \end{minipage}
 
 \subsection{Integralrechnung}
+
+\begin{minipage}{\linewidth}
+\begin{minipage}[c]{0.72\linewidth}
+\Bsp \key{Integrationsreihenfolge vertauschen}:
+\vspace{-4pt}
+\begin{align*}
+    \int_0^1\int_x^1 e^{y^2} \, dy \, dx &= \int_0^1\int_0^y e^{y^2} \, dx \, dy \\
+                                         &= \int_0^1 y\,e^{y^2} \, dy = \frac{e - 1}{2}
+\end{align*}
+\end{minipage}
+\begin{minipage}[c]{0.27\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=1, font=\small, >=stealth]
+      \fill[red!15] (0,0) -- (1,1) -- (0,1) -- cycle;
+      \draw[->] (-0.2,0) -- (1.4,0) node[above, inner sep=2pt] {$x$};
+      \draw[->] (0,-0.2) -- (0,1.4) node[right, inner sep=1pt] {$y$};
+      \draw[red, thick] (0,0) -- (1,1) -- (0,1) -- cycle;
+      \node[below, inner sep=3pt] at (1,0) {$1$};
+      \draw (0.05,1) -- (-0.05,1) node[left, inner sep=1pt] {$1$};
+      \node[right, inner sep=2pt] at (0.55,0.45) {$y = x$};
+    \end{tikzpicture}
+\end{minipage}
+\end{minipage}
 
 \begin{minipage}{\linewidth}
 \Bsp \key{Koordinatentransformation}: Sei $K = \{(x, y, z) \, | \, x^2 + y^2 + z^2 \le 4 \, \land \, z \ge \sqrt{x^2 + y^2}\}$
