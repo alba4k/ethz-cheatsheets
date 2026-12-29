@@ -21,10 +21,10 @@
         1 & 0 \\
         0 & -1
     \end{bmatrix}$
-    \item Es gibt zwei möglichkeiten:
+    \item Es gibt zwei Möglichkeiten:
     \vspace{-10pt}
     \begin{align*}
-        T_2f(x,y) &= f(0,0) + \nabla f(0,0) \cdot \begin{pmatrix}x\\ y\end{pmatrix} + \frac{1}{2}\begin{pmatrix}x \\y\end{pmatrix}^\top Hf(0,0) \\
+        T_2f(x,y) &= f(0,0) + \nabla f(0,0) \cdot \begin{pmatrix}x\\ y\end{pmatrix} + \frac{1}{2}\begin{pmatrix}x \\y\end{pmatrix}^\top Hf(0,0) \begin{pmatrix}x \\y\end{pmatrix} \\
                   &= 1 + \begin{pmatrix}1\\0\end{pmatrix} \cdot \begin{pmatrix}x\\y\end{pmatrix} + \frac{1}{2} \begin{pmatrix}x\\y\end{pmatrix}^\top\begin{bmatrix}
                     1 & 0 \\ 0 & -1
                     \end{bmatrix} \begin{pmatrix}x\\y\end{pmatrix} \\
@@ -32,40 +32,56 @@
                   &= 1 + x + \frac{1}{2}x^2 - \frac{1}{2}y^2 \\[-1ex]
                   &= f(0,0) \\
                   &\hspace{5pt} + \partial_xf(0,0)x + \partial_yf(0,0)y \\
-                  &\hspace{5pt} + \frac{1}{2}\partial_{xx}f(0,0)x^2 + \partial_{xy}f(0,0)xy + \frac{1}{2}\partial{yy}f(0,0)y^2 \\[-1ex]
+                  &\hspace{5pt} + \frac{1}{2}\partial_{xx}f(0,0)x^2 + \partial_{xy}f(0,0)xy + \frac{1}{2}\partial_{yy}f(0,0)y^2 \\[-1ex]
                   &= \sum_{\alpha \in \NN^2_0, |\alpha| \le 2} \partial^\alpha f(0, 0) \frac{x^{\alpha_1} y^{\alpha_2}}{\alpha!}
     \end{align*}
 \end{enumerate}
 \end{minipage}
 
 \begin{minipage}{\linewidth}
-\Bsp \key{Lagrange-Multiplikatoren}: $f(x,y,z) = 4x + 3y + z$, $M = \{(x,y,z) \,|\, x-y+z=1 \,\land\, x^2 + y^2 = 25\}$.
+\Bsp \key{Lagrange-Multiplikatoren}: $f(x,y,z) = x^2+y^2+z^2$, $M = \{x-y+z=1 \,\land\, x^2 + y^2 \le 25\}$.
 Finde glob. Max. und Min. von $f$ auf $M$:
 \begin{enumerate}
-    \item $g_1(x,y,z) = x - y + z - 1$, $g_2(x,y,z) = x^2 + y^2 - 25$.
-    \item $M$ beschr. ($||(x,y,z)|| \le 5$) und abgeschl. $\implies \, \exists$ Max. und Min.
+    \item $M$ beschr. und abgeschl. $\implies$ $M$ kompakt $\implies \, \exists$ Max. und Min.
+    \item $g_1(x,y,z) = x - y + z - 1$, $g_2(x,y,z) = x^2 + y^2 - 25$
     \item $\nabla f(x,y,z) = \begin{pmatrix}
-          4 \\ 3 \\ 1
+          2x \\ 2y \\ 2z
       \end{pmatrix}$, $\nabla g_1 (x,y,z) = \begin{pmatrix}
           1 \\ -1 \\ 1
       \end{pmatrix}$, $\nabla g_2 (x,y,z) = \begin{pmatrix}
           2x \\ 2y \\ 0
       \end{pmatrix}$
-    \item $\lambda_1 \nabla g_1 + \lambda_2 \nabla g_2 = 0 \implies$ Gradienten sind nur lin. abh. wenn $x = y = 0$. Aber $g_2(0,0,z) = -25 \ne 0$, also sind das keine Kandidate.
-    \item $\lambda_1 \nabla g_1 + \lambda_2 \nabla g_2 = \nabla f$, zusammen mit $g_1 = g_2 = 0$, gibt:
-      $$\begin{cases}
-        \lambda_1 + 2\lambda_2x = 4 \\
-        -\lambda_1 + 2\lambda_2y = 3 \\
-        \lambda_1 = 1 \\
-        x - y + z - 1 = 0 \\
-        x^2 + y^2 - 25 = 0
-      \end{cases}$$
-      Was Lösungen $x_1 = \begin{pmatrix}
-        3 \\ 4 \\ 2
-      \end{pmatrix}$ und $x_2 = \begin{pmatrix}
-        -3 \\ -4 \\ 0
-      \end{pmatrix}$. Es gibt nur zwei Kandidaten, d.h. sie müssen glob. Max und Min. sein
-    \item $f(3, 4, 2) = 26$ glob. Max, $g(-3, -4, 0) = -24$ glob. Min
+    \item Inneres ($x^2+y^2<25$): Hier ist nur $g_1$ relevant.
+    \begin{enumerate}
+        \item $\lambda \nabla g_1 = \nabla f$ gilt für $\begin{pmatrix}
+            \frac{\lambda}{2} \\ -\frac{\lambda}{2} \\ \frac{\lambda}{2}
+        \end{pmatrix}$
+        \item $g_1(\frac{\lambda}{2}, -\frac{\lambda}{2}, \frac{\lambda}{2}) = 0 \implies \lambda = \frac{2}{3}$
+        \item $(\frac{1}{3}, -\frac{1}{3}, \frac{1}{3}) \in M$ ist ein Kandidat.
+    \end{enumerate}
+    \item Rand ($x^2+y^2=25$):
+    \begin{enumerate}
+        \item $\lambda_1 \nabla g_1 + \lambda_2 \nabla g_2 = 0 \implies$ Gradienten sind nur lin. abh. wenn $x = y = 0$. $g_2(0,0,z) = -25 \ne 0$, d.h. keine Kandidaten.
+        \item $\lambda_1 \nabla g_1 + \lambda_2 \nabla g_2 = \nabla f$, zusammen mit $g_1 = g_2 = 0$, gibt:
+        $$\begin{cases}
+            \lambda_1 + 2\lambda_2x = 2x \\
+            -\lambda_1 + 2\lambda_2y = 2y \\
+            \lambda_1 = 2z \\
+            x - y + z - 1 = 0 \\
+            x^2 + y^2 - 25 = 0
+        \end{cases}$$
+        $S = \{ \begin{pmatrix}
+            4 \\ 3 \\ 0
+        \end{pmatrix}, \begin{pmatrix}
+            -3 \\ -4 \\ 0
+        \end{pmatrix}, \begin{pmatrix}
+            \pm \frac{5}{\sqrt{2}} \\ \mp \frac{5}{\sqrt{2}} \\ 1 \mp 5 \sqrt{2}
+        \end{pmatrix} \}$. Alle $4$ sind Kandidaten
+    \end{enumerate}
+    \item Auswertungen: $f(\frac{1}{3}, -\frac{1}{3}, \frac{1}{3}) = \frac{1}{3}$, $f(4, 3, 0) = f(-3, -4, 0) = 25$,
+            $f(\frac{5}{\sqrt{2}} , -\frac{5}{\sqrt{2}} , 1 -5 \sqrt{2}) \approx 61.9$,
+            $f(-\frac{5}{\sqrt{2}} , \frac{5}{\sqrt{2}} , 1 + 5 \sqrt{2}) \approx 90.1$
+    \item Max. in $\begin{pmatrix}-\frac{5}{\sqrt{2}} \\ \frac{5}{\sqrt{2}} \\ 1 + 5 \sqrt{2}\end{pmatrix}$, Min. in $\begin{pmatrix}\frac{1}{3} \\ -\frac{1}{3} \\ \frac{1}{3}\end{pmatrix}$
 \end{enumerate}
 \end{minipage}
 
@@ -139,7 +155,7 @@ Finde glob. Max. und Min. von $f$ auf $M$:
     \vspace{-15pt}
     \item Flussintegral:
     \begin{align*}
-        \int_S V \cdot n\sigma &= \int_{p^{-1}(S)} V(p) \cdot (p_\phi \times p_\theta) \, d\mu \\
+        \int_S V \cdot n \, d\sigma &= \int_{p^{-1}(S)} V(p) \cdot (p_\phi \times p_\theta) \, d\mu \\
                             &\hspace{-10pt}= \int_0^{2\pi} \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \begin{pmatrix}
                                 2\sin\phi\cos\theta \\ -2 \cos\phi\cos\theta \\ 1
                              \end{pmatrix} \cdot 2 \cos\theta \begin{pmatrix}
@@ -166,11 +182,11 @@ Finde glob. Max. und Min. von $f$ auf $M$:
 \begin{enumerate}
     \item Zeige, dass $V$ konservativ ist mit $rot(V) = \nabla \times V = 0$:
         \begin{enumerate}
-            \item $R^3$ ist einfach zusammenhängend.
+            \item $\RR^3$ ist einfach zusammenhängend.
             \item $\displaystyle
                 rot(V) = \nabla \times V = \begin{pmatrix}
                     \partial_2 V_3 - \partial_3 V_2 \\
-                    \partial_3 V1 - \partial_1 V_3 \\
+                    \partial_3 V_1 - \partial_1 V_3 \\
                     \partial_1 V_2 - \partial_2 V_1
                 \end{pmatrix} = \begin{pmatrix}
                     3y^2-3y^2 \\
@@ -186,7 +202,7 @@ Finde glob. Max. und Min. von $f$ auf $M$:
         \begin{enumerate}
             \item $f(x) = \int V_1 \, dx = \int 2xy + z^3 \, dx = x^2y + xz^3 + c_1(y, z)$
             \item $f(x) = \int V_2 \, dy = \int x^2 + 3y^2z \, dy = x^2y + y^3z + c_2(x,z)$
-            \item $f(x) = \int V_3 \, dz = \int 3xz^2 + y^3 + \cos z \, dz = xz^3 + y^3z + sin z + c_3(x,z)$
+            \item $f(x) = \int V_3 \, dz = \int 3xz^2 + y^3 + \cos z \, dz = xz^3 + y^3z + \sin z + c_3(x,y)$
             \item Vergleiche die 3 Funktionen und finde $c_1, c_2, c_3$
             \item $f(x) = x^2y + xz^3 + y^3z + \sin z + C$
             \item $f(0,0,0) = 0 \implies C = 0$
@@ -245,7 +261,7 @@ $\begin{aligned}
 \Bsp \key{Inhalt Parametrisierte Kurve} / \key{Green}: $\gamma: \left[-\frac{\pi}{2}, \frac{3\pi}{2}\right] \to \RR^2$,
 $\gamma(t) = \begin{pmatrix}
     1 + \sin t \\ \cos t (1 + \sin t)
-\end{pmatrix}$, $\Omega$ Inhalt der Parametrisierte Kurve.
+\end{pmatrix}$, $\Omega$ Inhalt Parametrisierte Kurve.
 \vspace{10pt}
 \begin{enumerate}
     \item $\gamma$ im Uhrzeigersinn, also: $\mu(\Omega) = -\displaystyle\int_{\partial\Omega} y \, dx = \int_{\gamma} y \, dx$

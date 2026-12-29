@@ -11,7 +11,7 @@ mit $f\rvert_{D'}(x) = f(x) \forall x \in D'$
 \begin{itemize}
     \item $f$ \oldkey{nach oben beschränkt} falls $M \in \RR$ mit $\forall x \in \DD(f) : f(x)\le M$
     \item $f$ \oldkey{nach unten beschränkt} falls $M \in \RR$ mit $\forall x \in \DD(f) : f(x)\ge M$
-    \item $f$ \oldkey{beschränkt} falls $M \in \RR$ mit $\forall x \in \DD(f) : |f(x)|\ge M$
+    \item $f$ \oldkey{beschränkt} falls $M \in \RR$ mit $\forall x \in \DD(f) : |f(x)|\le M$
 \end{itemize}
 
 \Def Sei $f : X \to Y$. $f$. $f$ ist:
@@ -54,7 +54,7 @@ Man kann ähnlich $\lim\limits_{\substack{x > x_0 \\ x \to x_0}}$ und $\lim\limi
 definieren (mit $()$ anstatt $[]$)
 $f$ hat \oldkey{für $x$ gegen $\infty$} den Grenzwert $L = \lim\limits_{x\to\infty}f(x)$, falls $\forall R > 0 : \DD(f) \cap (R, \infty) \ne \varnothing$ und
 $$\forall \varepsilon > 0 \, \exists M > 0 : x \in \DD(f) \cap (M, \infty) \implies |f(x) - L| < \varepsilon$$
-$f$ hat \oldkey{für $x$ gegen $-\infty$} den Grenzwert $L = \lim\limits_{x\to\infty}f(x)$, falls $\forall R > 0 : \DD(f) \cap (-\infty, -R) \ne \varnothing$ und
+$f$ hat \oldkey{für $x$ gegen $-\infty$} den Grenzwert $L = \lim\limits_{x\to-\infty}f(x)$, falls $\forall R > 0 : \DD(f) \cap (-\infty, -R) \ne \varnothing$ und
 $$\forall \varepsilon > 0 \, \exists M > 0 : x \in \DD(f) \cap (-\infty, -M) \implies |f(x) - L| < \varepsilon$$
 $f$ hat in $x_0$ den \oldkey{uneigentlichen Grenzwert} $\lim\limits_{x \to x_0}f(x) = \infty$ falls
 $$\forall N > 0 \, \exists \delta > 0 : x \in \DD(f) \cap (x_0 - \delta, x_0 + \delta) \implies f(x) \ge N$$
@@ -96,7 +96,7 @@ für jede Folge $(x_n)_{n\in\NN_0}$ mit $x_n \to x_0$ konvergiert $(f(x_n))_{n\i
     \item $f \cdot g$ ist stetig
     \item $\frac{f}{g}$ ist stetig, sofern $g \ne 0$
     \item Falls $f: I \subset \RR \to image(f)$, $g: image(f) \to image(g)$ ist
-    $f \circ g$ stetig und $\lim\limits_{x\to x_0} g(f(x)) = g(\lim\limits_{x \to x_0}f(x_0))$
+    $g \circ f$ stetig und $\lim\limits_{x\to x_0} g(f(x)) = g(\lim\limits_{x \to x_0}f(x_0))$
 \end{itemize}
 
 \Satz \oldkey{Stetigkeit der Umkehrfunktion}: $I, J \subset \RR$ und $f: I \to J$ stetig und

@@ -81,7 +81,7 @@ $$f(x_0 + h) = \sum_{\alpha \in \NN_0^n, |\alpha| \le k} \partial^\alpha f(x_0) 
 wobei der \key{Restterm} wie folgt gegeben ist
 $$R_{k+1}f(x_0, h) := \int_{0}^{1}(k+1)(1-t)^k \sum_{\alpha \in \NN_0^n, |\alpha| = k+1} \frac{\partial^\alpha f(x_0 + th)}{\alpha!}h^\alpha dt$$
 
-\Kor$\star$ $f \in C^2$, in $x,p\in \RR^3$: $T_{2,p}f(x) = f(p) + \nabla f(p) \cdot (x-p) + \frac{1}{2} (x-p)^\top Hf(p) \, (x-p)$
+\Kor$\star$ $f \in C^2$, in $x,p\in \Rn$: $T_{2,p}f(x) = f(p) + \nabla f(p) \cdot (x-p) + \frac{1}{2} (x-p)^\top Hf(p) \, (x-p)$
 
 \subsection{Kritische Punkte}
 
@@ -118,7 +118,7 @@ Spur davon ist \key{Laplace-Operator}: $\Delta f(x) := \text{tr} Hf(x) = \sum_{i
     \item Falls $Hf(x_0)$ positiv definit $\implies$ lok. Minimum
     \item Falls $Hf(x_0)$ negativ definit $\implies$ lok. Maximum
     \item Falls $Hf(x_0)$ indefinit $\implies$ Sattelpunkt
-    \item Falls $Hf(x_0)$ degeneriert, dann inkonklusiv
+    \item Falls $Hf(x_0)$ degeneriert (und nicht indefinit), dann inkonklusiv
 \end{itemize}
 
 \Satz Die symmetrische Matrix $H = \begin{bmatrix} a & b \\ b & d \end{bmatrix} \in \RR^{2 \times 2}$ ist:
@@ -179,5 +179,5 @@ Schliesslich ist $g \in C^k(B_r(x_0), \RR^{n-d})$, falls $f \in C^k(U, \RR^{n-d}
 Dann für kleine offene Umgebung $U$ von $x_0$:
 \begin{itemize}
     \item $f$ bildet $U$ bijektiv auf offenen Umgebung $V := f(U)$ von $f(x_0)$ ab.
-    \item $f^{-1}: f(U) \to U$ stetig diff.bar mit $D(f^{-1}) = (Df)^{-1}$
+    \item $f^{-1}: f(U) \to U$ stetig diff.bar mit $D(f^{-1})(f(x)) = (Df)^{-1}(x)$
 \end{itemize}

@@ -140,23 +140,23 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\p
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{c c c}
     $(x, y, z)$ & $J_\varphi = D\varphi$ & $|\det(D\varphi)|$  \\[1ex]
-    \hline \\[-1ex]
+    \hline \\[-2ex]
     $\begin{pmatrix}
         r\cos\phi \\
         r\sin\phi
     \end{pmatrix}$ & $\begin{bmatrix}
         \cos\phi & -r\sin\phi \\
         \sin\phi &  r\cos\phi
-    \end{bmatrix}$ & $r$ \\[3ex]
-    \hline \\[-1ex]
+    \end{bmatrix}$ & $r$ \\[2ex]
+    \hline \\[-2ex]
     $\begin{pmatrix}
         Ar\cos\phi \\
         Br\sin\phi
     \end{pmatrix}$ & $\begin{bmatrix}
         A\cos\phi & -Ar\sin\phi \\
         B\sin\phi &  Br\cos\phi
-    \end{bmatrix}$ & $ABr$ \\[3ex]
-    \hline \\[-1ex]
+    \end{bmatrix}$ & $ABr$ \\[2ex]
+    \hline \\[-2ex]
     $\begin{pmatrix}
         r\cos\phi \\
         r\sin\phi \\
@@ -165,8 +165,8 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\p
         \cos\phi & -r\sin\phi & 0 \\
         \sin\phi &  r\cos\phi & 0 \\
         0 & 0 & 1
-    \end{bmatrix}$ & $r$ \\[5ex]
-    \hline \\[-1ex]
+    \end{bmatrix}$ & $r$ \\[3ex]
+    \hline \\[-2ex]
     $\begin{pmatrix}r\cos\phi\cos\theta \\
         r\sin\phi\cos\theta \\
         r\sin\theta
@@ -174,14 +174,13 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\p
         \cos\phi\cos\theta & -r\sin\phi\cos\theta & -r\cos\phi\sin\theta \\
         \sin\phi\cos\theta &  r\cos\phi\cos\theta & -r\sin\phi\sin\theta \\
         \sin\theta           & 0                       & r\cos\theta
-    \end{bmatrix}$ & $r^2\cos\theta$ \\
+    \end{bmatrix}$ & $r^2\cos\theta$
 \end{tabular}
 \endgroup
 \end{minipage}
 
 \begin{minipage}{\linewidth}
 \Tab $\star$ \key{Standardflächen} ($p_s \times p_t$ zeigt nach aussen/oben)
-
 \begingroup
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{l c c c}
@@ -193,3 +192,36 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $xy$-Ebene, $\theta \in [-\frac{\p
 \end{tabular}
 \endgroup
 \end{minipage}
+
+\begin{minipage}{\linewidth}
+\Tab \key{Gegenbeispiele}
+
+\begin{tabular}{l | l}
+    Gegenbeispiel & Wieso ist es interessant? \\
+    \hline
+    \makecell[l]{$V = \frac{1}{x^2 + y^2}\begin{pmatrix}
+        -y \\ x
+    \end{pmatrix}$, $\RR^2 \setminus \{0\}$} & \makecell[l]{$rot(V) = 0$ aber nicht koserv: \\ nicht einfach zusammenhängend} \\
+    \hline \\[-2ex]
+    $x^2 \sin(\frac{1}{x})$, $f(0) = 0$ & diff.bar aber nicht stetig diff.bar \\[0.5ex]
+    \hline \\[-2ex]
+    $\frac{xy}{x^2 + y^2}$, $f(0,0) = 0$ & alle $\partial_i$ ex. aber nicht stetig \\[0.5ex]
+    \hline \\[-2.5ex]
+    $\frac{x^2y}{x^4+y^2}$, $f(0,0)=0$ & \makecell[l]{alle $\partial_v$ ex. aber nicht stetig \\ $y = x^2$ gibt $\frac{1}{2}$} \\
+    \hline
+    $\frac{x^2y}{x^2+y^2}$, $f(0,0)=0$ & \makecell[l]{stetig, alle $\partial_v f$ ex. aber nicht \\  diff.bar ($\partial_v f(0)$ nicht linear in $v$)} \\
+    \hline
+    $\frac{xy(x^2-y^2)}{x^2+y^2}$, $f(0,0)=0$ & \makecell[l]{$\partial_x\partial_y f(0) = 1 \neq -1 = \partial_y\partial_x f(0)$ \\ (nicht $C^2$, Schwarz gilt nicht)} \\
+    \hline
+    $x^4+y^4$, $-(x^4+y^4)$, $x^4-y^4$ & $Hf(0)=0$: Min., Max., Sattelpunkt \\ \hline
+    $f = x$, $g = y^2-x^3 = 0$ & \makecell[l]{Min. in $(0,0)$, aber $\nabla g(0,0) = 0$ \\ (Lagrange: immer $\nabla g = 0$ prüfen!)} \\
+    \hline
+    $(e^x\cos y, e^x\sin y)$ & $Df$ überall inv.bar, aber nicht injektiv \\
+    \hline
+    $V = \frac{x}{||x||^3}$ auf $\RR^3 \setminus \{0\}$ & \makecell[l]{$div(V)=0$ aber Fluss durch $S^2$ ist $4\pi$ \\ (Gauss nicht anwendbar)} \\
+    \hline
+    $\mathbb{Q} \cap [0,1]$ & Nullmenge, nicht Jordan-messbar \\
+\end{tabular}
+
+\end{minipage}
+

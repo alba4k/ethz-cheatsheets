@@ -46,6 +46,8 @@ Für $V(x, y) = \begin{pmatrix}
     \dot{\gamma}_1 \\ \dot{\gamma}_2
 \end{pmatrix}$:
 $$\int_\gamma P(x, y) dx + Q(x, y) dy := \int_a^b (P(\gamma(t)) \frac{d\gamma_1}{dt} + Q(\gamma(t)) \frac{d\gamma_2}{dt}) dt$$
+($\star$) Für $f: \Rn \to \RR$ skalar:
+$\displaystyle\int_\gamma f ds = \int_a^b f(\gamma(t)) \,||\dot{\gamma}(t)|| \, dt$
 
 \Satz $B \subseteq \Rn$ offen, $V(x)$ stetig auf $B$, $\gamma: [a, b] \to B$ stückweise stetig diff.bare Kurve. Dann
 \begin{itemize}
@@ -91,10 +93,8 @@ $\gamma \in C^1_{pw}([a, b], \Omega)$ mit $\gamma(a) = \gamma(b)$: $\displaystyl
 \Satz $V \in C^1(\Omega, \Rn)$ konservativ. \key{Integrabilitätsbedingung} $\partial_i V_j = \partial_j V_i \; \forall i,j$
 (in $\RR^2, \RR^3$: $rot(V) = 0$). Umkehrung gilt, falls $\Omega$ einfach zusammenhängend
 
-\Satz $\star$ \key{Wegintegral mit konservatives Feld}: $V$ konservatives Vektorfeld mit Potentialfunktion $f$, Kurve $C$ hat startpunkt $A$ und endpunkt $B$:
+\Satz\hspace{-5pt} $\star$ \key{Wegint. auf kons. Feld}: $V = \nabla f$, $C$: Start- und Endpunkte $A, B$:
 $$\int_C V \cdot ds = f(B) - f(A)$$
-
-\Def $\star$ \key{Differentialoperatoren}: $div(V) := \nabla \cdot V = \sum_{i=1}^{n} \partial_i V_i$, $rot(V) := \nabla \times V$ (in $\RR^3$), $\Delta f := div(\nabla f) = \sum_{i=1}^{n} \partial_i^2 f = \text{tr} Hf$
 
 \Def $\star$ \key{Differentialoperatoren}:
 \begin{itemize}
