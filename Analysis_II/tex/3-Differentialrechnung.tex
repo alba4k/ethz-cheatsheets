@@ -53,15 +53,18 @@ $\partial_{i_1}\cdots\partial_{i_k} f = \partial_{i_{\sigma(1)}}\cdots\partial_{
     \item $f \circ h \in C^k(V, \RR)$
 \end{itemize}
 
-\Satz \key{Kettenregel} $k, m, n \ge 1$, $U \subseteq \Rn, V \subseteq \Rm$ offen,
+\Satz \key{Kettenregel} $U \subseteq \Rn, V \subseteq \Rm$ offen,
 $f: U \to V$ diff.bar an Stelle $x$, $g: V \to \RR^k$ diff.bar an Stelle $f(x)$.
 $g \circ f$ diff.bar an Stelle $x$ und:
-$$D(g \circ f)_x = Dg_{f(x)} \circ Df_x$$
+\vspace{-5pt}
+$$J_{g \circ f}(x) = J_g(f(x)) \circ J_f(x)$$
+\vspace{-10pt}
 $$\frac{\partial(g \circ f)_j}{\partial x_i}(x) = \sum\limits_{l=1}^m \frac{\partial g_j}{\partial y_l}(f(x))\frac{\partial f_l}{\partial x_i}(x)$$
 
-\Kor $k, m, n \ge 1$, $U \subseteq \Rn, V \subseteq \Rm$ offen,
+\Kor $U \subseteq \Rn, V \subseteq \Rm$ offen,
 $f \in C^1(U, \Rm)$, $g \in C^1(V)$, $f(U) \subseteq V$.
-$$\partial_i (g \circ f) = \sum\limits_{l=1}^m((\partial_lg) \circ f) \partial_i f_l$$
+\vspace{-5pt}
+$$\partial_i (g \circ f) = \sum\limits_{l=1}^m((\partial_lg) \circ f) \partial_i f_l = ((\nabla g) \circ f) \cdot \partial_i f$$
 
 \Satz \key{Mittelwertsatz}: $U \subseteq \Rn$ offen, $f: U \to \RR \in C^1(U)$, $x \in U$, $h \in \Rn$, $x + th \in U \, \forall t \in [0,1]$.
 $\tau \in (0, 1)$ existiert mit $\chi = x + \tau h$ dass folgendes erfüllt: $f(x+h) - f(x) = Df_\chi(h) = \partial_h f(\chi)$
