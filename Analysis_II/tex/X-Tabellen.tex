@@ -85,7 +85,11 @@
     $\tan x$ & $\sec^2 x$ & $-\ln|\cos x|$ \\[1ex]
     $\sec x$ & $\sec x \tan x$ & $\ln|\sec x + \tan x|$ \\[1ex]
     $\csc x$ & $-\csc x \cot x$ & $-\ln|\csc x + \cot x|$ \\[1ex]
-    $\cot x$ & $-\csc^2 x$ & $\ln|\sin x|$ \\
+    $\cot x$ & $-\csc^2 x$ & $\ln|\sin x|$ \\[0.5ex]
+    \hline
+    $\sin^2 x$ & $\sin(2x)$ & $\frac{x}{2} - \frac{\sin(2x)}{4}$ \\[1ex]
+    $\cos^2 x$ & $-\sin(2x)$ & $\frac{x}{2} + \frac{\sin(2x)}{4}$ \\[1ex]
+    $\tan^2 x$ & $2\tan x \sec^2 x$ & $\tan x - x$ \\[0.5ex]
     \hline
     $\arcsin x$ & $\frac{1}{\sqrt{1-x^2}}$ & $x \arcsin x + \sqrt{1-x^2}$ \\[1ex]
     $\arccos x$ & $-\frac{1}{\sqrt{1-x^2}}$ & $x \arccos x - \sqrt{1-x^2}$ \\[1ex]
@@ -191,15 +195,20 @@ $r \in [0, \infty)$, $\phi \in [0, 2\pi)$ auf $Oxy$, $\theta \in [-\frac{\pi}{2}
 \begin{minipage}{\linewidth}
 \Tab $\star$ \key{Standardflächen} ($p_s \times p_t$ zeigt nach aussen/oben)
 \begingroup
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{l c c c}
-    Objekt & $p(s, t)$ & $p_s \times p_t$ & $||p_s \times p_t||$ \\
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{l c c c c}
+    Objekt & $p$ & $p_s \times p_t$ & $||p_s \times p_t||$ & $\nu$ \\
     \hline \\[-1.5ex]
-    Graph & $p(x, y) = \begin{pmatrix}x \\ y \\ f(x,y)\end{pmatrix}$ & $\begin{pmatrix}-f_x \\ -f_y \\ 1\end{pmatrix}$ & $\sqrt{1 + f_x^2 + f_y^2}$ \\[4ex]
-    Kugel & $p(\phi, \theta) = R\begin{pmatrix}\cos\phi\cos\theta\\ \sin\phi\cos\theta\\ \sin\theta\end{pmatrix}$ & $R\cos\theta \cdot p$ & $R^2\cos\theta$ \\[4ex]
-    Zylindermantel & $p(\phi, z) = \begin{pmatrix}R\cos\phi\\ R\sin\phi\\ z\end{pmatrix}$ & $\begin{pmatrix}R\cos\phi \\ R\sin\phi \\ 0\end{pmatrix}$ & $R$ \\
+    \makecell[l]{Graph \\ $(x, y)$} & $\begin{pmatrix}x \\ y \\ f\end{pmatrix}$ & $\begin{pmatrix}-f_x \\ -f_y \\ 1\end{pmatrix}$ & $\sqrt{1 + f_x^2 + f_y^2}$ & $\frac{(-f_x, -f_y, 1)}{||\cdot||}$ \\[4ex]
+    \makecell[l]{Ebene \\ $(x, y)$} & $\begin{pmatrix}x \\ y \\ -\frac{ax+by+d}{c}\end{pmatrix}$ & $\frac{1}{c}\begin{pmatrix}a \\ b \\ c\end{pmatrix}$ & $\frac{||(a, b, c)||}{|c|}$ & $\frac{\pm(a, b, c)}{||(a, b, c)||}$ \\[4ex]
+    \makecell[l]{Deckel \\ $(x, y)$} & $\begin{pmatrix}x \\ y \\ c\end{pmatrix}$ & $e_z$ & $1$ & $\pm e_z$ \\[4ex]
+    \makecell[l]{Kugel \\ $(\phi, \theta)$} & $R\begin{pmatrix}\cos\phi\cos\theta\\ \sin\phi\cos\theta\\ \sin\theta\end{pmatrix}$ & $R\cos\theta \cdot p$ & $R^2\cos\theta$ & $\frac{p}{R}$ \\[4ex]
+    \makecell[l]{Kegel \\ $(r, \phi)$ \\ {\tiny innen}} & $\begin{pmatrix}r\cos\phi\\ r\sin\phi\\ r\end{pmatrix}$ & $\begin{pmatrix}-x \\ -y \\ r\end{pmatrix}$ & $\sqrt{2}\,r$ & $\frac{1}{\sqrt{2}\,r}\begin{pmatrix}-x \\ -y \\ r\end{pmatrix}$ \\[4ex]
+    \makecell[l]{Parab. \\ $(r, \phi)$ \\ {\tiny innen}} & $\begin{pmatrix}r\cos\phi\\ r\sin\phi\\ r^2\end{pmatrix}$ & $r\begin{pmatrix}-2x \\ -2y \\ 1\end{pmatrix}$ & $r\sqrt{1+4r^2}$ & $\frac{1}{\sqrt{1+4r^2}}\begin{pmatrix}-2x \\ -2y \\ 1\end{pmatrix}$ \\
 \end{tabular}
 \endgroup
+
+$x = r\cos\phi$, $y = r\sin\phi$. Ebene: $ax+by+cz+d=0$. Allgemein: $\{F = 0\}$ hat $\nu = \pm\frac{\nabla F}{||\nabla F||}$ (Vorzeichen nach Orientierung wählen).
 \end{minipage}
 
 \begin{minipage}{\linewidth}
